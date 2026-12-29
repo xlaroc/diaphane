@@ -4,14 +4,13 @@ import SwiftUI
 struct AboutView: View {
     @Environment(MainAppLink.self) private var mainApp
 
-    private static var version: String {
+    private static var versionNumber: String {
         let short = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "—"
         let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "—"
-        return String(localized: "Version \(short) (\(build))")
+        return "\(short) (\(build))"
     }
 
-    private static let iconSize: CGFloat = 88
-    private static let tileSize: CGFloat = 30
+    private static let iconSize: CGFloat = 80
 
     var body: some View {
         VStack(spacing: 0) {
@@ -19,62 +18,77 @@ struct AboutView: View {
                 Section {
                     hero
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, Theme.Spacing.lg)
+                        .padding(.top, Theme.Spacing.xs)
+                        .padding(.bottom, Theme.Spacing.sm)
+                        .listRowBackground(Color.clear)
                 }
-                .settingsAnchor(.aboutAbout)
-                updates
-                links
-                support
+
+                infoSection
+                    .settingsAnchor(.aboutAbout)
+
+                updatesSection
             }
             .formStyle(.grouped)
             .settingsScrollTarget(.about)
 
-            // Outside the form, so the copyright stays pinned to the bottom edge.
             footer
-                .padding(.bottom, Theme.Spacing.xxl)
+                .padding(.bottom, Theme.Spacing.lg)
         }
     }
 
     private var hero: some View {
-        VStack(spacing: Theme.Spacing.xl) {
+        VStack(spacing: Theme.Spacing.md) {
             Image(nsImage: NSApp.applicationIconImage)
                 .resizable()
                 .interpolation(.high)
                 .frame(width: Self.iconSize, height: Self.iconSize)
-                .shadow(color: .black.opacity(0.35), radius: 12, y: 6)
+                .shadow(color: .black.opacity(0.3), radius: 10, y: 5)
 
-            VStack(spacing: Theme.Spacing.sm) {
+            VStack(spacing: Theme.Spacing.xs) {
                 Text(Bundle.main.appDisplayName)
                     .font(.title.weight(.bold))
-                Text(Self.version)
-                    .font(.callout.monospacedDigit())
+                Text("A tinycast fork focusing on stripping down UI and adding Spotlight-inspired animations")
+                    .font(.subheadline)
                     .foregroundStyle(.secondary)
-                    .textSelection(.enabled)
-                    .padding(.horizontal, Theme.Spacing.lg)
-                    .padding(.vertical, Theme.Spacing.xs)
-                    .background(
-                        Capsule().fill(Theme.Colors.cardFill)
-                    )
-                    .overlay(
-                        Capsule().strokeBorder(Theme.Colors.cardStroke, lineWidth: 1)
-                    )
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: 400)
             }
-
-            Text("A native macOS launcher built for productivity. Fast, lightweight, and open source.")
-                .font(.body)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
         }
     }
 
-    private var updates: some View {
+    private var infoSection: some View {
+        Section {
+            LabeledContent("Name") {
+                Text(Bundle.main.appDisplayName)
+                    .foregroundStyle(.secondary)
+            }
+            LabeledContent("Version") {
+                Text(Self.versionNumber)
+                    .font(.body.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .textSelection(.enabled)
+            }
+            LabeledContent("Website") {
+                Text("—")
+                    .foregroundStyle(.tertiary)
+            }
+            GitHubLinkRow()
+                .settingsAnchor(.aboutLinks)
+        }
+    }
+
+    private var updatesSection: some View {
         let updates = mainApp.status.updates
         return Section {
-            HStack(spacing: Theme.Spacing.xl) {
-                tile("arrow.down.circle.fill", tint: Theme.Colors.progress)
+            HStack(spacing: Theme.Spacing.lg) {
+                Image(systemName: "arrow.down.circle")
+                    .font(.system(size: 20, weight: .regular))
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(.secondary)
+                    .frame(width: 26, height: 26)
                 VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    SettingsRowTitle(.aboutAbout, "Check for Updates")
-                        .font(.body.weight(.medium))
+                    Text("Updates")
+                        .font(.body)
                     updateStatus(updates)
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -84,7 +98,9 @@ struct AboutView: View {
                 Button("Check Now") { mainApp.send(.checkForUpdates) }
                     .disabled(updates.isChecking)
             }
-            .padding(.vertical, Theme.Spacing.xs)
+            .padding(.vertical, Theme.Spacing.xxs)
+        } header: {
+            Text("Software")
         }
     }
 
@@ -104,140 +120,39 @@ struct AboutView: View {
         return Text("Last checked \(.currentDate, format: Self.elapsed(since: lastCheckedAt))")
     }
 
-    /// Minutes at the finest, so the line re-renders once a minute rather than every second.
     private static func elapsed(since date: Date) -> SystemFormatStyle.DateReference {
         .reference(to: date, allowedFields: [.day, .hour, .minute], maxFieldCount: 1)
     }
 
-    private var links: some View {
-        Section {
-            ForEach(AboutLink.all) { link in
-                AboutLinkRow(link: link)
-            }
-        } header: {
-            SettingsSectionHeader(.aboutLinks)
-        }
-    }
-
-    private var support: some View {
-        Section {
-            HStack(spacing: Theme.Spacing.xl) {
-                tile("heart.fill", tint: Theme.Colors.brand)
-                VStack(alignment: .leading, spacing: Theme.Spacing.xxs) {
-                    SettingsRowTitle(.aboutLinks, "Support")
-                        .font(.body.weight(.medium))
-                    Text("If it earns a place on your Mac, consider supporting its development.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer(minLength: Theme.Spacing.lg)
-                Button("Support…") { mainApp.send(.showSupport) }
-                    .buttonStyle(.borderedProminent)
-                    .tint(Theme.Colors.brand)
-            }
-            .padding(.vertical, Theme.Spacing.xs)
-        }
-    }
-
-    /// Both tints are fixed hues, so an alpha on them holds up in both appearances.
-    private func tile(_ symbol: String, tint: Color) -> some View {
-        RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous)
-            .fill(tint.opacity(0.16))
-            .frame(width: Self.tileSize, height: Self.tileSize)
-            .overlay(
-                Image(systemName: symbol)
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(tint)
-            )
-    }
-
     private var footer: some View {
-        Text("© 2026 Abue Ammar · Released under AGPL-3.0")
+        Text("© cabbageified • forked from [abue-ammar/tinycast](https://github.com/abue-ammar/tinycast)")
             .font(.caption2)
             .foregroundStyle(.tertiary)
+            .tint(.secondary)
     }
 }
 
-private struct AboutLink: Identifiable {
-    enum Glyph {
-        case symbol(String)
-        /// A brand mark from the asset catalog; SF Symbols ships no such logo.
-        case brand(String)
-    }
-
-    let id: String
-    let glyph: Glyph
-    let title: String
-    let detail: String
-    let url: URL
-
-    static let all: [AboutLink] = [
-        AboutLink(
-            id: "website", glyph: .symbol("globe"), title: String(localized: "Website"),
-            detail: "tinycast.dev",
-            url: URL(string: "https://tinycast.dev/")!),
-        AboutLink(
-            id: "github", glyph: .brand("BrandGitHub"), title: "GitHub",
-            detail: "github.com/abue-ammar/tinycast",
-            url: URL(string: "https://github.com/abue-ammar/tinycast")!),
-        AboutLink(
-            id: "discord", glyph: .brand("BrandDiscord"), title: "Discord",
-            detail: String(localized: "Join the diaphane community"),
-            url: URL(string: "https://discord.gg/v2Eeb4QQy3")!),
-        AboutLink(
-            id: "x", glyph: .brand("BrandX"), title: "X", detail: "@abue_ammar",
-            url: URL(string: "https://x.com/abue_ammar")!),
-        AboutLink(
-            id: "email", glyph: .symbol("envelope"), title: String(localized: "Email"),
-            detail: "hello@tinycast.dev", url: URL(string: "mailto:hello@tinycast.dev")!)
-    ]
-}
-
-private struct AboutLinkRow: View {
-    let link: AboutLink
-
+private struct GitHubLinkRow: View {
+    private static let url = URL(string: "https://github.com/cabbageified/diaphane")!
     @State private var hovered = false
 
     var body: some View {
         Button {
-            NSWorkspace.shared.open(link.url)
+            NSWorkspace.shared.open(Self.url)
         } label: {
-            LabeledContent {
+            LabeledContent("GitHub") {
                 HStack(spacing: Theme.Spacing.sm) {
-                    Text(link.detail)
-                        .foregroundStyle(.tertiary)
+                    Text("github.com/cabbageified/diaphane")
+                        .foregroundStyle(.secondary)
                         .lineLimit(1)
                     Image(systemName: "arrow.up.right")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(hovered ? .secondary : .tertiary)
-                }
-            } label: {
-                Label {
-                    Text(link.title)
-                } icon: {
-                    glyph
                 }
             }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .onHover { hovered = $0 }
-    }
-
-    @ViewBuilder
-    private var glyph: some View {
-        switch link.glyph {
-        case .symbol(let name):
-            Image(systemName: name)
-                .font(.system(size: 13, weight: .medium))
-        case .brand(let name):
-            // Brand marks paint edge to edge, so they sit under the symbol box to match.
-            Image(name)
-                .renderingMode(.template)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 14, height: 14)
-        }
     }
 }

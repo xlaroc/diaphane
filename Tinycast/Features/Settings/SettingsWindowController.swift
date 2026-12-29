@@ -14,8 +14,11 @@ final class SettingsWindowController {
     init(core: AppCore, onClose: @escaping () -> Void) {
         self.core = core
         window = AppWindowController(
-            title: String(localized: "Settings"), contentSize: Theme.Size.settingsWindow, resizable: true,
-            autosaveName: "SettingsWindow", activation: nil, onClose: onClose)
+            title: String(localized: "diaphane Settings"),
+            contentSize: CGSize(width: 660, height: 560),
+            minimumSize: CGSize(width: 580, height: 460),
+            resizable: true,
+            autosaveName: "SettingsWindowV2", activation: nil, onClose: onClose)
     }
 
     /// A fresh window mounts on the request's tab; an open one navigates to it, recording history.
@@ -39,9 +42,9 @@ final class SettingsWindowController {
                 core: core, navigation: navigation, editorPresenter: editorPresenter))
         // Keep the window's size authoritative: an unconstrained fill would drive the frame.
         hosting.sizingOptions = []
-        // The back/forward chevrons, the pane title and the sidebar's search field all ride on it.
-        hosting.sceneBridgingOptions = [.toolbars, .title]
-        window.show(chrome: SettingsWindowChrome()) { hosting }
+        // Keep title bridging only; AppKit owns the preference NSToolbar.
+        hosting.sceneBridgingOptions = [.title]
+        window.show(chrome: SettingsWindowChrome(navigation: navigation)) { hosting }
         editorPresenter.attach(to: hosting.view.window)
     }
 

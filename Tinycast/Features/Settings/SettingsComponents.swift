@@ -8,8 +8,13 @@ struct SettingsTabIcon: View {
     var size = Theme.Size.settingsRowIcon
 
     var body: some View {
-        IconTile(symbol: tab.systemImage, tint: tab.tint)
+        let glyphSize = size >= 30 ? size * 0.68 : size * 0.8
+        Image(systemName: tab.systemImage)
+            .font(.system(size: glyphSize, weight: .regular))
+            .symbolRenderingMode(.hierarchical)
+            .foregroundStyle(.secondary)
             .frame(width: size, height: size)
+            .accessibilityHidden(true)
     }
 }
 
@@ -26,19 +31,14 @@ struct SettingsSymbolTile: View {
     var scale = Scale.row
 
     var body: some View {
-        Group {
-            switch scale {
-            case .row:
-                IconTile(symbol: symbol, tint: tint, extent: IconCache.appIconBody)
-                    .frame(width: SettingsListMetrics.iconSize, height: SettingsListMetrics.iconSize)
-            case .feature:
-                IconTile(symbol: symbol, tint: tint)
-                    .frame(
-                        width: SettingsListMetrics.featureIconSize,
-                        height: SettingsListMetrics.featureIconSize)
-            }
-        }
-        .accessibilityHidden(true)
+        let box = scale == .row ? SettingsListMetrics.iconSize : SettingsListMetrics.featureIconSize
+        let glyph = scale == .row ? box * 0.8 : box * 0.72
+        Image(systemName: symbol)
+            .font(.system(size: glyph, weight: .regular))
+            .symbolRenderingMode(.hierarchical)
+            .foregroundStyle(.secondary)
+            .frame(width: box, height: box)
+            .accessibilityHidden(true)
     }
 }
 

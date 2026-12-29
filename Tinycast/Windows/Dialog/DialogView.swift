@@ -21,6 +21,7 @@ extension DialogTone {
 /// Tinycast's Liquid Glass dialog, compact unless a native control needs more room.
 struct DialogView: View {
     @Environment(\.metrics) private var metrics
+    @Environment(\.colorScheme) private var colorScheme
     let request: DialogRequest
     let width: CGFloat
     let onChoose: (Int) -> Void
@@ -75,7 +76,17 @@ struct DialogView: View {
         }
         .padding(CGFloat(20))
         .frame(width: width, alignment: isStandardAlert ? .center : .leading)
-        .background { Color.clear.glassEffect(.regular, in: Rectangle()) }
+        .background {
+            ZStack {
+                Color.clear.glassEffect(.regular, in: shape)
+                shape.fill(colorScheme == .light ? Color.white.opacity(0.50) : Color.black.opacity(0.12))
+            }
+        }
+        .overlay {
+            shape.strokeBorder(
+                colorScheme == .light ? Color.white.opacity(0.65) : Color.white.opacity(0.14),
+                lineWidth: 1)
+        }
         .clipShape(shape)
     }
 

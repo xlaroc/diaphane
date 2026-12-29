@@ -7,6 +7,11 @@ final class SettingsNavigationState {
     private var history: SettingsHistory
     private var requests = 0
     var importReport: BackupReport?
+    /// Non-nil when browsing a section's System Preferences icon grid.
+    var browsedSection: SettingsSection?
+
+    @ObservationIgnored
+    var onSectionSync: ((SettingsSection) -> Void)?
 
     func finishedImport(_ report: BackupReport) {
         importReport = report
@@ -19,6 +24,8 @@ final class SettingsNavigationState {
     }
 
     var tab: SettingsTab { history.current }
+    var section: SettingsSection { SettingsSection.containing(tab) }
+    var activeSection: SettingsSection { browsedSection ?? section }
     var canGoBack: Bool { history.canGoBack }
     var canGoForward: Bool { history.canGoForward }
 
@@ -27,33 +34,58 @@ final class SettingsNavigationState {
     /// The section lit right now. One source for the whole window, so a pane swap can't lose it.
     private(set) var flashing: SettingsTarget?
 
-    /// A search result navigates and asks the pane to reveal one section; a sidebar row just navigates.
     func select(_ tab: SettingsTab, revealing target: SettingsTarget? = nil) {
+        browsedSection = nil
         history.select(tab)
-        // Any navigation puts the previous pulse out, so a stale light can't outlive its pane.
+        onSectionSync?(activeSection)
         flashing = nil
         guard let target else { return }
         requests += 1
         scrollRequest = SettingsScrollRequest(target: target, token: requests)
     }
 
+    func openSectionFromToolbar(_ targetSection: SettingsSection) {
+        flashing = nil
+        if targetSection.tabs.count <= 3 {
+            browsedSection = nil
+            if section != targetSection, let first = targetSection.tabs.first {
+                history.select(first)
+            }
+        } else {
+            browsedSection = targetSection
+        }
+        onSectionSync?(activeSection)
+    }
+
+    func showSectionGrid(_ targetSection: SettingsSection? = nil) {
+        flashing = nil
+        browsedSection = targetSection ?? section
+        onSectionSync?(activeSection)
+    }
+
     func beginFlash(_ target: SettingsTarget) {
         flashing = target
     }
 
-    /// Ends the pulse, unless a later jump has already lit something else.
     func endFlash(_ target: SettingsTarget) {
         guard flashing == target else { return }
         flashing = nil
     }
 
-    /// Released only once the pulse is over: it keys the pane's task, so clearing it early would
-    /// cancel the very task doing the revealing.
     func clear(_ request: SettingsScrollRequest) {
         guard scrollRequest == request else { return }
         scrollRequest = nil
     }
 
-    func goBack() { history.goBack() }
-    func goForward() { history.goForward() }
+    func goBack() {
+        browsedSection = nil
+        history.goBack()
+        onSectionSync?(activeSection)
+    }
+
+    func goForward() {
+        browsedSection = nil
+        history.goForward()
+        onSectionSync?(activeSection)
+    }
 }

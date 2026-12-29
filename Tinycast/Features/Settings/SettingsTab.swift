@@ -137,6 +137,19 @@ enum SettingsSection: CaseIterable, Identifiable {
         }
     }
 
+    var systemImage: String {
+        switch self {
+        case .general: return "gearshape"
+        case .launcher: return "square.grid.2x2"
+        case .features: return "slider.horizontal.3"
+        case .advanced: return "gearshape.2"
+        }
+    }
+
+    static func containing(_ tab: SettingsTab) -> Self {
+        allCases.first { $0.tabs.contains(tab) } ?? .general
+    }
+
     var tabs: [SettingsTab] {
         switch self {
         case .general: return [.general, .iCloudSync, .permissions]

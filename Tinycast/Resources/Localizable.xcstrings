@@ -4,6 +4,9 @@
     "" : {
 
     },
+    "—" : {
+
+    },
     "!keyword" : {
 
     },
@@ -16218,6 +16221,7 @@
       }
     },
     "© 2026 Abue Ammar · Released under AGPL-3.0" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -16268,6 +16272,9 @@
           }
         }
       }
+    },
+    "© cabbageified • forked from [abue-ammar/tinycast](https://github.com/abue-ammar/tinycast)" : {
+
     },
     "↩" : {
 
@@ -17261,6 +17268,7 @@
       }
     },
     "A native macOS launcher built for productivity. Fast, lightweight, and open source." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17831,6 +17839,9 @@
           }
         }
       }
+    },
+    "A tinycast fork focusing on stripping down UI and adding Spotlight-inspired animations" : {
+
     },
     "A window layout with this name already exists." : {
       "localizations" : {
@@ -54981,6 +54992,7 @@
       }
     },
     "Email" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -63380,6 +63392,7 @@
       }
     },
     "Forward" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -64159,6 +64172,12 @@
           }
         }
       }
+    },
+    "GitHub" : {
+
+    },
+    "github.com/cabbageified/diaphane" : {
+
     },
     "Give the action a name." : {
       "localizations" : {
@@ -72964,6 +72983,7 @@
       }
     },
     "Join the diaphane community" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -111849,6 +111869,9 @@
         }
       }
     },
+    "Search for panes, toggles, and shortcuts." : {
+
+    },
     "Search GitHub" : {
       "localizations" : {
         "de" : {
@@ -112579,6 +112602,12 @@
           }
         }
       }
+    },
+    "Search Settings (⌘F)" : {
+
+    },
+    "Search settings…" : {
+
     },
     "Search shortcuts…" : {
       "localizations" : {
@@ -120167,6 +120196,9 @@
         }
       }
     },
+    "Software" : {
+
+    },
     "Some disks could not be ejected:\n\n%@" : {
       "localizations" : {
         "de" : {
@@ -122498,6 +122530,7 @@
       }
     },
     "Support…" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -139550,6 +139583,9 @@
         }
       }
     },
+    "Updates" : {
+
+    },
     "Upload" : {
       "localizations" : {
         "de" : {
@@ -140884,6 +140920,7 @@
     },
     "Version %@ (%@)" : {
       "comment" : "App version and build number",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
