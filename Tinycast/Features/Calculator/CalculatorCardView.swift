@@ -61,6 +61,9 @@ struct CalculatorCard: View {
                             .minimumScaleFactor(0.6)
                     }
                     Spacer(minLength: metrics.spacing.md)
+                    if let status, !status.isPending {
+                        RatesFreshness(feeds: result.rateFeeds, status: status)
+                    }
                     CalculatorCopyButton {
                         core.calculatorCoordinator.copyCalculatorResult(result)
                     }
@@ -72,11 +75,6 @@ struct CalculatorCard: View {
         }
         .padding(.horizontal, metrics.spacing.lg)
         .padding(.vertical, metrics.spacing.md)
-        .overlay(alignment: .bottomTrailing) {
-            if let status, !status.isPending {
-                RatesFreshness(feeds: result.rateFeeds, status: status)
-            }
-        }
         .padding(.horizontal, metrics.spacing.sm)
         .leadCard(selected: selected, cornerRadius: metrics.radius.card + 8)
     }
@@ -152,15 +150,6 @@ private struct RatesFreshness: View {
 
     var body: some View {
         HStack(spacing: metrics.spacing.xs) {
-            switch status {
-            case .updated(let date):
-                Text("Updated \(date, formatter: Self.formatter)")
-            case .saved(let date):
-                Text("Using rates from \(date, formatter: Self.formatter)")
-                    .foregroundStyle(.secondary)
-            case .unavailable, .checkingCache, .loading:
-                EmptyView()
-            }
             Button("Refresh Exchange Rates", systemImage: "arrow.clockwise") {
                 core.calculatorCoordinator.refreshRates(feeds)
             }
@@ -170,19 +159,25 @@ private struct RatesFreshness: View {
             .foregroundStyle(hovered ? .secondary : .tertiary)
             .onHover { hovered = $0 }
             .help("Refresh Exchange Rates")
+            switch status {
+            case .updated(let date):
+                Text("Updated \(date, formatter: Self.formatter)")
+            case .saved(let date):
+                Text("Using rates from \(date, formatter: Self.formatter)")
+                    .foregroundStyle(.secondary)
+            case .unavailable, .checkingCache, .loading:
+                EmptyView()
+            }
         }
+        .lineLimit(1)
+        .fixedSize()
         .font(metrics.typography.compactKeyCap)
         .foregroundStyle(.tertiary)
-        .padding(.trailing, metrics.spacing.lg)
-        .padding(.bottom, metrics.spacing.md)
     }
 
     @MainActor private static let formatter: DateFormatter = {
         let formatter = DateFormatter()
-        formatter.dateStyle = .medium
-        formatter.timeStyle = .short
-        formatter.doesRelativeDateFormatting = true
-        formatter.formattingContext = .middleOfSentence
+        formatter.dateFormat = "HH:mm"
         return formatter
     }()
 }
