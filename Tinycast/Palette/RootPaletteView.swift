@@ -359,7 +359,7 @@ struct RootPaletteView: View {
                 }
                 .safeAreaInset(edge: .top, spacing: 0) { header }
                 .safeAreaInset(edge: .bottom, spacing: 0) {
-                    if !isCollapsed && screen.hidesSearchField {
+                    if !isCollapsed && screen.hidesSearchField && vm.mode != .snippetEditor {
                         bottomBar(
                             pillLabel: pillLabel,
                             formPrimaryShortcut: screen.hidesSearchField && screen.actsWithoutRows,
@@ -920,11 +920,14 @@ struct RootPaletteView: View {
                     : metrics.spacing.xxl)
         }
         // Identical metrics in both states, so typing can't move the search bar.
-        .frame(height: metrics.size.headerHeight)
-        .padding(.top, metrics.size.headerPadding)
-        .padding(.bottom, metrics.size.headerPadding)
+        // The snippet editor draws its own title, so it takes the header's space.
+        .frame(height: collapsesHeader ? 0 : metrics.size.headerHeight)
+        .padding(.vertical, collapsesHeader ? 0 : metrics.size.headerPadding)
+        .clipped()
         .frame(maxWidth: .infinity)
     }
+
+    private var collapsesHeader: Bool { !isCollapsed && vm.mode == .snippetEditor }
 
     private var headerHasTrailingIconButton: Bool {
         guard !isCollapsed else { return false }
@@ -1853,6 +1856,7 @@ private struct MenuCircleButton: View {
         .frosted(in: Circle())
     }
 }
+
 
 /// Hover state lives here, so lighting the chevron never re-renders the header around it.
 private struct HeaderBackButton: View {

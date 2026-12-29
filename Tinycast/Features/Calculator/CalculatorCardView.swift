@@ -77,7 +77,8 @@ struct CalculatorCard: View {
                 RatesFreshness(feeds: result.rateFeeds, status: status)
             }
         }
-        .leadCard(selected: selected)
+        .padding(.horizontal, metrics.spacing.sm)
+        .leadCard(selected: selected, cornerRadius: metrics.radius.card + 8)
     }
 }
 

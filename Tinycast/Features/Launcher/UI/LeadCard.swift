@@ -4,6 +4,7 @@ import SwiftUI
 private struct LeadCardChrome: ViewModifier {
     @Environment(\.metrics) private var metrics
     let selected: Bool
+    let cornerRadius: CGFloat?
     @State private var hovered = false
 
     func body(content: Content) -> some View {
@@ -14,7 +15,7 @@ private struct LeadCardChrome: ViewModifier {
     }
 
     private var shape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: metrics.radius.card, style: .continuous)
+        RoundedRectangle(cornerRadius: cornerRadius ?? metrics.radius.card, style: .continuous)
     }
 
     private var fill: Color {
@@ -26,8 +27,8 @@ private struct LeadCardChrome: ViewModifier {
 
 extension View {
     /// Padding stays each card's own: a meeting card is deliberately shorter than an answer.
-    func leadCard(selected: Bool) -> some View {
-        modifier(LeadCardChrome(selected: selected))
+    func leadCard(selected: Bool, cornerRadius: CGFloat? = nil) -> some View {
+        modifier(LeadCardChrome(selected: selected, cornerRadius: cornerRadius))
     }
 }
 

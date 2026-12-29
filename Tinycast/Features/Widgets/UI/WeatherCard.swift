@@ -27,14 +27,17 @@ struct WeatherCard: View {
             Button {
                 widgets.activate(.weather)
             } label: {
-                HStack(spacing: metrics.spacing.md) {
+                HStack(spacing: metrics.spacing.sm) {
                     if let first = hours.first {
-                        SymbolImage(name: first.symbol, size: metrics.scaled(27))
+                        SymbolImage(name: first.symbol, size: metrics.scaled(24))
                             .foregroundStyle(
                                 first.condition.hasPrefix("clearsky_day") ? Color.orange : .primary)
                         VStack(alignment: .leading, spacing: metrics.spacing.xxs) {
                             HStack(spacing: metrics.spacing.xs) {
-                                Text(forecast.place.city).font(metrics.typography.bar)
+                                Text(forecast.place.city)
+                                    .font(metrics.typography.bar)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.75)
                                 if widgets.weatherFailed {
                                     SymbolImage(
                                         name: "exclamationmark.triangle.fill", size: metrics.scaled(11)

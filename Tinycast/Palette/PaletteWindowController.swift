@@ -479,7 +479,15 @@ final class PaletteWindowController: NSObject, NSWindowDelegate {
         // Handled at the panel: the field editor or a missing main menu eats these first.
         panel.onCommandShortcut = { [weak self] event in
             guard let self else { return false }
-            if core.palette.showsForm,
+            // The snippet editor saves with ⌘S; the other forms keep ⌘↵.
+            if core.palette.mode == .snippetEditor, event.keyCode == kVK_ANSI_S,
+                event.modifierFlags.intersection([.command, .option, .control, .shift]) == .command,
+                !core.palette.isComposing
+            {
+                core.snippetCoordinator.requestSnippetSave()
+                return true
+            }
+            if core.palette.showsForm, core.palette.mode != .snippetEditor,
                 event.keyCode == kVK_Return || event.keyCode == kVK_ANSI_KeypadEnter,
                 event.modifierFlags.intersection([.command, .option, .control, .shift]) == .command,
                 !core.palette.isComposing
@@ -487,8 +495,6 @@ final class PaletteWindowController: NSObject, NSWindowDelegate {
                 switch core.palette.mode {
                 case .quicklinkEditor:
                     core.quicklinkCoordinator.saveQuicklink()
-                case .snippetEditor:
-                    core.snippetCoordinator.requestSnippetSave()
                 case .eventEditor:
                     core.calendarCoordinator.saveEvent()
                 case .customCommandEditor:

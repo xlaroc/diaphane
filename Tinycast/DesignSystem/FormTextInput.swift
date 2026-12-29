@@ -7,6 +7,7 @@ struct FormTextInput: NSViewRepresentable {
     var placeholder = ""
     let label: String
     var moveFocus: (Bool) -> Void
+    var font: NSFont?
 
     @Environment(\.metrics) private var metrics
     @Environment(\.isEnabled) private var isEnabled
@@ -33,7 +34,7 @@ struct FormTextInput: NSViewRepresentable {
 
     func updateNSView(_ view: InputView, context: Context) {
         context.coordinator.input = self
-        let font = metrics.typography.textNSFont(.body)
+        let font = self.font ?? metrics.typography.textNSFont(.body)
         if view.font != font { view.font = font }
         let color = NSColor(Theme.Colors.textPrimary)
         if view.textColor != color { view.textColor = color }

@@ -51,14 +51,17 @@ struct WidgetStrip<Content: View>: View {
 
     var body: some View {
         GeometryReader { proxy in
+            let inset = metrics.spacing.sm
             let gap = metrics.spacing.md
-            let track = (proxy.size.width + gap) / 12
+            let usableWidth = max(0, proxy.size.width - inset * 2)
+            let track = (usableWidth + gap) / 12
             HStack(spacing: gap) {
                 ForEach(slots) { slot in
                     content(slot)
                         .frame(width: max(0, track * CGFloat(slot.span) - gap))
                 }
             }
+            .padding(.horizontal, inset)
         }
         .frame(height: metrics.size.widgetRowHeight)
     }
@@ -149,7 +152,7 @@ private struct WidgetCard: View {
 
     var body: some View {
         let count = widgets.pageCount(kind)
-        HStack(spacing: metrics.spacing.xs) {
+        HStack(spacing: metrics.spacing.sm) {
             content
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                 .contentShape(Rectangle())

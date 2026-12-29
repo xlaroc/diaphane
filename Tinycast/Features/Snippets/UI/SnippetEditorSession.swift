@@ -4,7 +4,7 @@ import SwiftUI
 @Observable
 final class SnippetEditorSession {
     enum Field: CaseIterable, Hashable {
-        case template, name, keyword, enabled, confirmation
+        case name, keyword, template, enabled, confirmation
     }
 
     let record: StoredSnippet?

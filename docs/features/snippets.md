@@ -284,7 +284,7 @@ A blank name disables Save. A successful save confirms with a HUD: "Snippet crea
 "Snippet saved" for an edit.
 An IO or revision failure leaves the draft open and shows the error beside its fields.
 
-**⌘↵** saves; plain **↵** inserts a template line break. **Tab** and **Shift-Tab** walk the fields,
+**⌘S** saves; plain **↵** inserts a template line break. **Tab** and **Shift-Tab** walk the fields,
 **⌥Tab** types a tab character, and **Escape** cancels and returns to the previous launcher screen, or closes a directly summoned
 editor. Saving also returns to the previous screen. No snippet expansion or paste is part of editing.
 
@@ -459,7 +459,7 @@ checks which delivery tier a given app takes.
 
 - Create from the launcher and from **Settings → Snippets → New Snippet**: the same launcher form opens.
 - Enter a multiline template, tab through its existing options and insert a placeholder: plain Return
-  stays in the template, while **⌘↵** saves only after a name is entered.
+  stays in the template, while **⌘S** saves only after a name is entered.
 - Edit from a filtered snippet list, then save or cancel: its search and selection are restored.
 - Cancel a new draft: no file appears. Change an edited file externally: Save reports a conflict and
   keeps the draft, without overwriting the external edit.

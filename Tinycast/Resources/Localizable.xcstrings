@@ -4,6 +4,15 @@
     "" : {
 
     },
+    "!keyword" : {
+
+    },
+    "‹clipboard›" : {
+
+    },
+    "‹selection›" : {
+
+    },
     "“%@” can't be used as a note title." : {
       "localizations" : {
         "de" : {
@@ -31941,6 +31950,9 @@
           }
         }
       }
+    },
+    "Cancel  esc" : {
+
     },
     "Cancel %@" : {
       "localizations" : {
@@ -96121,6 +96133,7 @@
       }
     },
     "Optional, for example !notes" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -110311,6 +110324,9 @@
           }
         }
       }
+    },
+    "Save  ⌘S" : {
+
     },
     "Save a project's windows as a room, then walk into it with one shortcut." : {
       "localizations" : {
@@ -139062,6 +139078,9 @@
         }
       }
     },
+    "Untitled snippet" : {
+
+    },
     "Up to date" : {
       "localizations" : {
         "de" : {
@@ -140058,6 +140077,7 @@
       }
     },
     "Use placeholders for the clipboard, current date, arguments and more." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -144001,6 +144021,9 @@
           }
         }
       }
+    },
+    "Your expanded text shows here." : {
+
     },
     "Your iCloud account needs attention in System Settings." : {
       "localizations" : {

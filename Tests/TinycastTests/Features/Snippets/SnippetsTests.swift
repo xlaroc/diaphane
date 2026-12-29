@@ -84,11 +84,11 @@ struct SnippetsTests {
         draft.insert("\n")
         #expect(draft.text == "Avant 👋\n après")
         draft.advanceFocus(backwards: false)
-        #expect(draft.focusedField == .name)
+        #expect(draft.focusedField == .enabled)
         draft.advanceFocus(backwards: true)
         #expect(draft.focusedField == .template)
         draft.advanceFocus(backwards: true)
-        #expect(draft.focusedField == .confirmation)
+        #expect(draft.focusedField == .keyword)
     }
 
     @Test func raycastImportKeepsValidEntriesAndTheirSourceOrder() throws {

@@ -13,15 +13,18 @@ struct SnippetEditorView: View {
     @State private var placeholderMenuFrame: CGRect = .zero
 
     var body: some View {
-        ScrollView {
-            HStack(alignment: .top, spacing: metrics.spacing.xxl) {
-                templateEditor
-                properties
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: metrics.spacing.lg) {
+                    header
+                    templateEditor
+                    preview
+                }
+                .padding(.horizontal, metrics.spacing.xl)
+                .padding(.top, metrics.spacing.xl)
             }
-            .padding(.horizontal, metrics.spacing.xl)
-            .padding(.vertical, metrics.spacing.lg)
+            footer
         }
-        .scrollClipDisabled()
         .disabled(editor.isSaving)
         .focusEffectDisabled()
         .task(id: palette.focusToken) {
@@ -47,35 +50,94 @@ struct SnippetEditorView: View {
         }
     }
 
+    private var header: some View {
+        HStack(spacing: metrics.spacing.md) {
+            FormTextInput(
+                text: $editor.name, focused: focusBinding(.name),
+                placeholder: String(localized: "Untitled snippet"),
+                label: String(localized: "Snippet name"), moveFocus: editor.advanceFocus,
+                font: .systemFont(
+                    ofSize: metrics.typography.textNSFont(.body).pointSize * 1.6, weight: .semibold)
+            )
+            .frame(height: metrics.size.dialogButtonHeight)
+            .accessibilityHint("Required. Shown in the library and launcher.")
+            FormTextInput(
+                text: $editor.keyword, focused: focusBinding(.keyword),
+                placeholder: String(localized: "!keyword"),
+                label: String(localized: "Snippet keyword"), moveFocus: editor.advanceFocus
+            )
+            .frame(width: metrics.size.textAreaUnit * 3, height: metrics.size.dialogButtonHeight)
+            .background(Theme.Colors.cardFill, in: Capsule())
+            .overlay {
+                Capsule()
+                    .strokeBorder(focusedField == .keyword ? Color.accentColor : .clear)
+                    .allowsHitTesting(false)
+            }
+            .accessibilityHint("Optional. Type this to expand the snippet.")
+        }
+    }
+
     private var templateEditor: some View {
         VStack(alignment: .leading, spacing: metrics.spacing.md) {
-            fieldTitle(String(localized: "Snippet"))
-            VStack(spacing: metrics.spacing.xs) {
-                FormTextArea(
-                    text: $editor.text, selection: $editor.selection, focused: focusBinding(.template),
-                    minimumHeight: metrics.size.panelHeight - metrics.size.textAreaUnit * 4
-                        - metrics.spacing.xl - metrics.spacing.md * 2 - metrics.spacing.xs
-                        - metrics.typography.textNSFont(.callout).boundingRectForFont.height,
-                    label: String(localized: "Snippet template"), moveFocus: editor.advanceFocus
-                )
-                .accessibilityHint("Enter the text diaphane expands.")
-                HStack {
-                    placeholderMenu
-                    Spacer()
-                }
-                .padding(.horizontal, metrics.spacing.xl)
-                .font(metrics.typography.rowTrailing)
-                .foregroundStyle(Theme.Colors.textSecondary)
-                .zIndex(1)
+            FormTextArea(
+                text: $editor.text, selection: $editor.selection, focused: focusBinding(.template),
+                minimumHeight: metrics.size.textAreaUnit * 5,
+                label: String(localized: "Snippet template"), moveFocus: editor.advanceFocus
+            )
+            .accessibilityHint("Enter the text diaphane expands.")
+            HStack(spacing: metrics.spacing.md) {
+                chip(String(localized: "Clipboard"), token: "{clipboard}")
+                chip(String(localized: "Date"), token: "{date}")
+                chip(String(localized: "Argument"), token: "{argument name=\"Name\"}")
+                Spacer()
+                placeholderMenu
             }
-            .padding(.bottom, metrics.spacing.md)
-            .formFieldChrome(focused: focusedField == .template)
-            Text("Use placeholders for the clipboard, current date, arguments and more.")
-                .font(metrics.typography.rowTrailing)
-                .foregroundStyle(Theme.Colors.textSecondary)
-                .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, metrics.spacing.xl)
+            .font(metrics.typography.rowTrailing)
+            .foregroundStyle(Theme.Colors.textSecondary)
         }
-        .frame(maxWidth: .infinity)
+    }
+
+    private func chip(_ title: String, token: String) -> some View {
+        Button {
+            editor.insert(token)
+            focusedField = .template
+        } label: {
+            Label(title, systemImage: "plus")
+                .padding(.horizontal, metrics.spacing.md)
+                .padding(.vertical, metrics.spacing.xs)
+                .background(Theme.Colors.cardFill, in: RoundedRectangle(cornerRadius: metrics.spacing.sm))
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var preview: some View {
+        VStack(alignment: .leading, spacing: metrics.spacing.xs) {
+            Text("Preview")
+                .font(metrics.typography.sectionHeader)
+                .foregroundStyle(Theme.Colors.textSecondary)
+            Text(editor.text.isEmpty ? String(localized: "Your expanded text shows here.") : previewText)
+                .font(metrics.typography.rowTrailing)
+                .foregroundStyle(Theme.Colors.textPrimary)
+                .lineLimit(3)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.leading, metrics.spacing.md)
+        .overlay(alignment: .leading) {
+            Capsule().fill(Color.accentColor).frame(width: 2)
+        }
+        .padding(.horizontal, metrics.spacing.xl)
+    }
+
+    // Sample values only, so the preview never shows what is really on the clipboard.
+    private var previewText: String {
+        let context = SnippetTemplateEngine.ExpansionContext(
+            clipboardHistory: [String(localized: "‹clipboard›")],
+            selection: String(localized: "‹selection›"),
+            now: Date(), calendar: .current, locale: .current, timeZone: .current,
+            makeUUID: { "00000000-0000-0000-0000-000000000000" })
+        return SnippetTemplateEngine.expand(text: editor.text, context: context).text
     }
 
     private var placeholderMenuCorner: MenuPanelCorner {
@@ -111,59 +173,37 @@ struct SnippetEditorView: View {
         openInputMenu(PopoverMenuContent(items: items), placeholderMenuCorner, 0)
     }
 
-    private var properties: some View {
-        VStack(alignment: .leading, spacing: metrics.spacing.xxl) {
-            field(
-                String(localized: "Name"), placeholder: String(localized: "Snippet name"),
-                label: String(localized: "Snippet name"), text: $editor.name,
-                focus: .name,
-                hint: String(localized: "Required. Shown in the library and launcher."))
-            field(
-                String(localized: "Keyword"), placeholder: String(localized: "Optional, for example !notes"),
-                label: String(localized: "Snippet keyword"), text: $editor.keyword,
-                focus: .keyword, hint: String(localized: "Optional. Type this to expand the snippet.")
-            )
-            option(
-                String(localized: "Enabled"),
-                detail: String(localized: "Disabled snippets cannot be expanded."),
-                value: $editor.isEnabled, focus: .enabled)
-            option(
-                String(localized: "Show confirmation"),
-                detail: String(localized: "Confirm on screen after this snippet is inserted."),
-                value: $editor.showsConfirmation, focus: .confirmation)
+    private var footer: some View {
+        VStack(alignment: .leading, spacing: metrics.spacing.sm) {
             if let errorMessage = editor.errorMessage {
                 Text(errorMessage)
-                    .font(metrics.typography.rowTrailing)
                     .foregroundStyle(.orange)
                     .fixedSize(horizontal: false, vertical: true)
             }
+            HStack(spacing: metrics.spacing.xl) {
+                option(
+                    String(localized: "Enabled"),
+                    detail: String(localized: "Disabled snippets cannot be expanded."),
+                    value: $editor.isEnabled, focus: .enabled)
+                option(
+                    String(localized: "Show confirmation"),
+                    detail: String(localized: "Confirm on screen after this snippet is inserted."),
+                    value: $editor.showsConfirmation, focus: .confirmation)
+                Spacer()
+                Button("Cancel  esc") { coordinator.cancelSnippetEditing() }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(Theme.Colors.textSecondary)
+                Button(editor.isSaving ? "Saving…" : "Save  ⌘S") { coordinator.requestSnippetSave() }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(!editor.canSave)
+            }
         }
-        .toggleStyle(.checkbox)
-        .font(metrics.typography.rowTitle)
+        .toggleStyle(.switch)
+        .controlSize(.small)
+        .font(metrics.typography.rowTrailing)
         .foregroundStyle(Theme.Colors.textPrimary)
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private func fieldTitle(_ title: String) -> some View {
-        Text(title)
-            .font(metrics.typography.sectionHeader)
-            .foregroundStyle(Theme.Colors.textSecondary)
-    }
-
-    private func field(
-        _ title: String, placeholder: String, label: String, text: Binding<String>,
-        focus: SnippetEditorSession.Field, hint: String
-    ) -> some View {
-        VStack(alignment: .leading, spacing: metrics.spacing.md) {
-            fieldTitle(title)
-            FormTextInput(
-                text: text, focused: focusBinding(focus), placeholder: placeholder,
-                label: label, moveFocus: editor.advanceFocus
-            )
-            .frame(height: metrics.size.dialogButtonHeight)
-            .formFieldChrome(focused: focusedField == focus)
-            .accessibilityHint(hint)
-        }
+        .padding(.horizontal, metrics.spacing.xl * 2)
+        .padding(.vertical, metrics.spacing.lg)
     }
 
     private func focusBinding(_ field: SnippetEditorSession.Field) -> Binding<Bool> {
@@ -177,15 +217,9 @@ struct SnippetEditorView: View {
     private func option(
         _ title: String, detail: String, value: Binding<Bool>, focus: SnippetEditorSession.Field
     ) -> some View {
-        Toggle(isOn: value) {
-            VStack(alignment: .leading, spacing: metrics.spacing.xxs) {
-                Text(title)
-                Text(detail)
-                    .font(metrics.typography.rowTrailing)
-                    .foregroundStyle(Theme.Colors.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
+        Toggle(title, isOn: value)
+        .help(detail)
+        .accessibilityHint(detail)
         .focusable()
         .focused($focusedControl, equals: focus)
         .onKeyPress(.space) {

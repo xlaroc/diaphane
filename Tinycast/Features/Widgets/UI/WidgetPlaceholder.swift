@@ -20,7 +20,9 @@ struct WidgetPlaceholder: View {
                 Text(status.title)
                     .fontWeight(.regular)
                     .foregroundStyle(Theme.Colors.textSecondary)
-                    .padding(.trailing, status.icon == .corner ? side + metrics.spacing.xxs : 0)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .padding(.trailing, status.icon == .corner ? side + metrics.spacing.xs : 0)
                 Text(status.detail)
             }
             .font(metrics.typography.sectionHeader)
@@ -33,7 +35,7 @@ struct WidgetPlaceholder: View {
             if status.icon == .corner {
                 IconTile(symbol: kind.symbol, tint: kind.tint)
                     .frame(width: side, height: side)
-                    .offset(x: metrics.spacing.lg - metrics.spacing.sm)
+                    .offset(x: metrics.spacing.xs)
                     .accessibilityHidden(true)
             }
         }
