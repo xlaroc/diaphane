@@ -68,6 +68,7 @@ final class SettingsWindowChrome: NSObject, WindowChrome, NSToolbarDelegate {
         let raw: String
         switch section {
         case .general: raw = "settings.section.general"
+        case .launchpad: raw = "settings.section.launchpad"
         case .launcher: raw = "settings.section.launcher"
         case .features: raw = "settings.section.features"
         case .advanced: raw = "settings.section.advanced"

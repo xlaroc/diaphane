@@ -107,6 +107,68 @@ enum HideCurrentEvent: Int, CaseIterable, Identifiable, Sendable {
     var minutes: Int? { rawValue > 0 ? rawValue : nil }
 }
 
+enum LaunchpadScrollDirection: String, CaseIterable, Identifiable, Sendable {
+    case horizontal
+    case vertical
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .horizontal: String(localized: "Horizontal (Pages)")
+        case .vertical: String(localized: "Vertical")
+        }
+    }
+}
+
+enum LaunchpadSortOrder: String, CaseIterable, Identifiable, Sendable {
+    case alphabetical
+    case custom
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .alphabetical: String(localized: "Alphabetical")
+        case .custom: String(localized: "Custom")
+        }
+    }
+}
+
+enum LaunchpadBackdropStyle: String, CaseIterable, Identifiable, Sendable {
+    case wallpaper
+    case blurredBackground
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .wallpaper: String(localized: "Blurred Wallpaper")
+        case .blurredBackground: String(localized: "Blurred Background")
+        }
+    }
+}
+
+enum LaunchpadHotCorner: String, CaseIterable, Identifiable, Sendable {
+    case none
+    case topLeft
+    case topRight
+    case bottomLeft
+    case bottomRight
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .none: String(localized: "Off")
+        case .topLeft: String(localized: "Top Left")
+        case .topRight: String(localized: "Top Right")
+        case .bottomLeft: String(localized: "Bottom Left")
+        case .bottomRight: String(localized: "Bottom Right")
+        }
+    }
+}
+
 @MainActor
 @Observable
 final class AppSettings {
@@ -724,6 +786,59 @@ final class AppSettings {
         didSet { defaults.set(allowedDeepLinks, forKey: Key.allowedDeepLinks.rawValue) }
     }
 
+    var launchpadColumns: Int {
+        didSet { defaults.set(launchpadColumns, forKey: Key.launchpadColumns.rawValue) }
+    }
+
+    var launchpadRows: Int {
+        didSet { defaults.set(launchpadRows, forKey: Key.launchpadRows.rawValue) }
+    }
+
+    var launchpadTrackpadPinchEnabled: Bool {
+        didSet {
+            defaults.set(
+                launchpadTrackpadPinchEnabled, forKey: Key.launchpadTrackpadPinchEnabled.rawValue)
+        }
+    }
+
+    var launchpadHotCorner: LaunchpadHotCorner {
+        didSet {
+            defaults.set(launchpadHotCorner.rawValue, forKey: Key.launchpadHotCorner.rawValue)
+        }
+    }
+
+    var launchpadHotCornerRequiresOption: Bool {
+        didSet {
+            defaults.set(
+                launchpadHotCornerRequiresOption,
+                forKey: Key.launchpadHotCornerRequiresOption.rawValue)
+        }
+    }
+
+    var launchpadScrollDirection: LaunchpadScrollDirection {
+        didSet {
+            defaults.set(
+                launchpadScrollDirection.rawValue,
+                forKey: Key.launchpadScrollDirection.rawValue)
+        }
+    }
+
+    var launchpadBackdropStyle: LaunchpadBackdropStyle {
+        didSet {
+            defaults.set(
+                launchpadBackdropStyle.rawValue,
+                forKey: Key.launchpadBackdropStyle.rawValue)
+        }
+    }
+
+    var launchpadSortOrder: LaunchpadSortOrder {
+        didSet {
+            defaults.set(
+                launchpadSortOrder.rawValue,
+                forKey: Key.launchpadSortOrder.rawValue)
+        }
+    }
+
     /// Adopts what another process stored, through each property, so its observers run here too.
     func reload() {
         let stored = AppSettings()
@@ -847,6 +962,14 @@ final class AppSettings {
         case .iCloudSyncDisabledCategories: adopt(\.iCloudSyncDisabledCategories, from: stored)
         case .iCloudSyncOptedInCategories: adopt(\.iCloudSyncOptedInCategories, from: stored)
         case .allowedDeepLinks: adopt(\.allowedDeepLinks, from: stored)
+        case .launchpadColumns: adopt(\.launchpadColumns, from: stored)
+        case .launchpadRows: adopt(\.launchpadRows, from: stored)
+        case .launchpadTrackpadPinchEnabled: adopt(\.launchpadTrackpadPinchEnabled, from: stored)
+        case .launchpadHotCorner: adopt(\.launchpadHotCorner, from: stored)
+        case .launchpadHotCornerRequiresOption: adopt(\.launchpadHotCornerRequiresOption, from: stored)
+        case .launchpadScrollDirection: adopt(\.launchpadScrollDirection, from: stored)
+        case .launchpadBackdropStyle: adopt(\.launchpadBackdropStyle, from: stored)
+        case .launchpadSortOrder: adopt(\.launchpadSortOrder, from: stored)
         // Read by the AI, Quick Actions and MCP stores, which reload themselves.
         case .aiInstalledProviders, .aiConnections, .aiDefaultModel, .aiWebSearch, .aiChoices,
             .aiExpandsReasoning, .aiUsageMenuBar, .aiUsageAlerts, .aiSystemPrompt,
@@ -1135,5 +1258,26 @@ final class AppSettings {
             (defaults.stringArray(forKey: Key.iCloudSyncOptedInCategories.rawValue) ?? [])
                 .compactMap(SyncCategory.init(rawValue:)))
         allowedDeepLinks = defaults.stringArray(forKey: Key.allowedDeepLinks.rawValue) ?? []
+        let storedLaunchpadColumns = defaults.integer(forKey: Key.launchpadColumns.rawValue)
+        launchpadColumns = (4...8).contains(storedLaunchpadColumns) ? storedLaunchpadColumns : 6
+        let storedLaunchpadRows = defaults.integer(forKey: Key.launchpadRows.rawValue)
+        launchpadRows = (3...6).contains(storedLaunchpadRows) ? storedLaunchpadRows : 4
+        launchpadTrackpadPinchEnabled =
+            defaults.object(forKey: Key.launchpadTrackpadPinchEnabled.rawValue) == nil
+            || defaults.bool(forKey: Key.launchpadTrackpadPinchEnabled.rawValue)
+        launchpadHotCorner =
+            defaults.string(forKey: Key.launchpadHotCorner.rawValue)
+            .flatMap(LaunchpadHotCorner.init(rawValue:)) ?? .none
+        launchpadHotCornerRequiresOption = defaults.bool(
+            forKey: Key.launchpadHotCornerRequiresOption.rawValue)
+        launchpadScrollDirection =
+            defaults.string(forKey: Key.launchpadScrollDirection.rawValue)
+            .flatMap(LaunchpadScrollDirection.init(rawValue:)) ?? .horizontal
+        launchpadBackdropStyle =
+            defaults.string(forKey: Key.launchpadBackdropStyle.rawValue)
+            .flatMap(LaunchpadBackdropStyle.init(rawValue:)) ?? .wallpaper
+        launchpadSortOrder =
+            defaults.string(forKey: Key.launchpadSortOrder.rawValue)
+            .flatMap(LaunchpadSortOrder.init(rawValue:)) ?? .alphabetical
     }
 }

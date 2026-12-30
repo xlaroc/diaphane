@@ -5301,6 +5301,9 @@
         }
       }
     },
+    "%lld" : {
+
+    },
     "%lld aliases" : {
       "localizations" : {
         "de" : {
@@ -8860,6 +8863,9 @@
           }
         }
       }
+    },
+    "%lld icons per page." : {
+
     },
     "%lld images were unavailable and skipped." : {
       "localizations" : {
@@ -23544,6 +23550,9 @@
         }
       }
     },
+    "Alphabetical" : {
+
+    },
     "Always Allow" : {
       "comment" : "MCP trust level",
       "localizations" : {
@@ -28924,6 +28933,9 @@
         }
       }
     },
+    "Backdrop" : {
+
+    },
     "Backup" : {
       "localizations" : {
         "de" : {
@@ -29652,6 +29664,12 @@
           }
         }
       }
+    },
+    "Blurred Background" : {
+
+    },
+    "Blurred Wallpaper" : {
+
     },
     "Boarding" : {
       "localizations" : {
@@ -66682,6 +66700,9 @@
         }
       }
     },
+    "Hold Option while moving the cursor into the selected corner." : {
+
+    },
     "Hold to talk" : {
       "localizations" : {
         "de" : {
@@ -66838,6 +66859,9 @@
         }
       }
     },
+    "Horizontal (Pages)" : {
+
+    },
     "Horizontal offset" : {
       "localizations" : {
         "de" : {
@@ -66889,6 +66913,12 @@
           }
         }
       }
+    },
+    "Hot corner" : {
+
+    },
+    "Hot Corner" : {
+
     },
     "Hotkeys & Aliases" : {
       "localizations" : {
@@ -67724,6 +67754,9 @@
           }
         }
       }
+    },
+    "If macOS also triggers its built-in gesture, turn off Launchpad in System Settings › Trackpad › More Gestures." : {
+
     },
     "If this is a shell alias or function, turn on Load Shell Environment for this command." : {
       "localizations" : {
@@ -74863,6 +74896,12 @@
         }
       }
     },
+    "launchpad" : {
+
+    },
+    "Launchpad" : {
+
+    },
     "Layout" : {
       "localizations" : {
         "de" : {
@@ -81030,6 +81069,9 @@
         }
       }
     },
+    "Move the cursor into the selected screen corner to toggle Launchpad." : {
+
+    },
     "Move the launcher by dragging the search bar." : {
       "localizations" : {
         "de" : {
@@ -86516,6 +86558,9 @@
           }
         }
       }
+    },
+    "No matching apps" : {
+
     },
     "No matching calculations" : {
       "localizations" : {
@@ -95216,6 +95261,9 @@
         }
       }
     },
+    "Open with trackpad pinch" : {
+
+    },
     "Open…" : {
       "localizations" : {
         "de" : {
@@ -96360,6 +96408,9 @@
           }
         }
       }
+    },
+    "Order" : {
+
     },
     "Organizer" : {
       "localizations" : {
@@ -98549,6 +98600,9 @@
           }
         }
       }
+    },
+    "Pinch with your thumb and three fingers to open Launchpad, and spread to close it." : {
+
     },
     "Pinned" : {
       "comment" : "Section header: pinned clipboard items",
@@ -106739,6 +106793,9 @@
         }
       }
     },
+    "Require Option (⌥)" : {
+
+    },
     "Required" : {
       "localizations" : {
         "de" : {
@@ -109036,6 +109093,9 @@
         }
       }
     },
+    "Rows" : {
+
+    },
     "run" : {
 
     },
@@ -110922,6 +110982,12 @@
           }
         }
       }
+    },
+    "Scroll direction" : {
+
+    },
+    "Scrolls vertically in %lld columns." : {
+
     },
     "search" : {
 
@@ -141029,6 +141095,9 @@
           }
         }
       }
+    },
+    "Vertical" : {
+
     },
     "Vertical offset" : {
       "localizations" : {

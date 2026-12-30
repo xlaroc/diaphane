@@ -26,36 +26,36 @@
 			isa = PBXContainerItemProxy;
 			containerPortal = ADDC0DAB183B80B8B278C7BA /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 39C44220D93869F0130226A2 /* FileIndexHelper */;
+			remoteGlobalIDString = 39C44220D93869F0130226A2;
 			remoteInfo = FileIndexHelper;
+		};
+		4D127D881C90852F9D78CEF5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = ADDC0DAB183B80B8B278C7BA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 51DBA6947AFD8275A0DF8DA0;
+			remoteInfo = Tinycast;
 		};
 		73ED1A73BED17D0D0FA8ABEB /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = ADDC0DAB183B80B8B278C7BA /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 51DBA6947AFD8275A0DF8DA0 /* Tinycast */;
+			remoteGlobalIDString = 51DBA6947AFD8275A0DF8DA0;
 			remoteInfo = Tinycast;
 		};
 		D8D2878E41110CAB71C371B6 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = ADDC0DAB183B80B8B278C7BA /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 0832DCD58DEA01602328CCE7 /* ClipboardTextHelper */;
+			remoteGlobalIDString = 0832DCD58DEA01602328CCE7;
 			remoteInfo = ClipboardTextHelper;
 		};
 		F2817B9F89B36FC1E6BDCFD6 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = ADDC0DAB183B80B8B278C7BA /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 3B118E1B50944BA60113B8CF /* DictationHelper */;
+			remoteGlobalIDString = 3B118E1B50944BA60113B8CF;
 			remoteInfo = DictationHelper;
-		};
-		4D127D881C90852F9D78CEF5 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = ADDC0DAB183B80B8B278C7BA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 51DBA6947AFD8275A0DF8DA0 /* Tinycast */;
-			remoteInfo = Tinycast;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -76,28 +76,21 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		42BF5FF516A29ABBECBF576D /* DictationHelper.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DictationHelper.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		49189B798CFFB81477BF04CB /* FileIndexHelper */ = {isa = PBXFileReference; includeInIndex = 0; path = FileIndexHelper; sourceTree = BUILT_PRODUCTS_DIR; };
-		5392500F86E23C099D33561D /* Tinycast.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tinycast.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		42BF5FF516A29ABBECBF576D /* Tinycast Dev Dictation.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Tinycast Dev Dictation.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		49189B798CFFB81477BF04CB /* FileIndexHelper */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = FileIndexHelper; sourceTree = BUILT_PRODUCTS_DIR; };
+		5392500F86E23C099D33561D /* diaphane Dev.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "diaphane Dev.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		580CE2499048F25F113212EA /* TinycastTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TinycastTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		E969504624DEF792767A201C /* TinycastEndToEndTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TinycastEndToEndTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5DFCB83AE3F94B2A763E407C /* SyntaxHighlighting */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SyntaxHighlighting; path = Packages/SyntaxHighlighting; sourceTree = SOURCE_ROOT; };
 		816B7042740F0446E4EF3FD7 /* Tinycast.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Tinycast.xcconfig; sourceTree = "<group>"; };
 		B36FACE26406FD2205FEF03E /* NOTICE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = NOTICE.md; sourceTree = "<group>"; };
 		C2133DE3A989008016DB2793 /* Package.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Package.swift; sourceTree = "<group>"; };
-		CEE5FA2E56073002C2DA6D6A /* ClipboardTextHelper */ = {isa = PBXFileReference; includeInIndex = 0; path = ClipboardTextHelper; sourceTree = BUILT_PRODUCTS_DIR; };
+		CEE5FA2E56073002C2DA6D6A /* ClipboardTextHelper */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = ClipboardTextHelper; sourceTree = BUILT_PRODUCTS_DIR; };
 		D2B73EEB29DA08853752EBAD /* $(DICTATION_EXECUTABLE_NAME).app */ = {isa = PBXFileReference; lastKnownFileType = wrapper.application; name = "$(DICTATION_EXECUTABLE_NAME).app"; path = "$(BUILT_PRODUCTS_DIR)/$(DICTATION_EXECUTABLE_NAME).app"; sourceTree = "<group>"; };
+		E969504624DEF792767A201C /* TinycastEndToEndTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TinycastEndToEndTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		EECB603265B6F856A4DD3353 /* CalculatorEngine */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CalculatorEngine; path = Packages/CalculatorEngine; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		335B93B35A744C7399316D73 /* Exceptions for "TinycastEndToEndTests" folder in "TinycastEndToEndTests" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				TinycastEndToEndTests.entitlements,
-			);
-			target = 305D13FF966B2AD3AF293B50 /* TinycastEndToEndTests */;
-		};
 		4687DBEC47AE7DF728C39DE3 /* Exceptions for "ClipboardTextHelper" folder in "TinycastTests" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -118,17 +111,8 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
-				Tinycast.entitlements,
-				TinycastCloud.entitlements,
 			);
 			target = 51DBA6947AFD8275A0DF8DA0 /* Tinycast */;
-		};
-		CB1B5C3932D30A5CBD01CBBB /* Exceptions for "DictationHelper" folder in "DictationHelper" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = 3B118E1B50944BA60113B8CF /* DictationHelper */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -138,8 +122,6 @@
 			exceptions = (
 				88F1C31094299F4FBB0D3932 /* Exceptions for "Tinycast" folder in "Tinycast" target */,
 			);
-			explicitFileTypes = {
-			};
 			explicitFolders = (
 				Resources/EmojiKeywords,
 			);
@@ -151,64 +133,38 @@
 			exceptions = (
 				4687DBEC47AE7DF728C39DE3 /* Exceptions for "ClipboardTextHelper" folder in "TinycastTests" target */,
 			);
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
 			path = ClipboardTextHelper;
 			sourceTree = "<group>";
 		};
 		5A08AE2050FDD085BABF6597 /* DictationHelper */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				CB1B5C3932D30A5CBD01CBBB /* Exceptions for "DictationHelper" folder in "DictationHelper" target */,
 				6431446969E4846C144A295A /* Exceptions for "DictationHelper" folder in "TinycastTests" target */,
-			);
-			explicitFileTypes = {
-			};
-			explicitFolders = (
 			);
 			path = DictationHelper;
 			sourceTree = "<group>";
 		};
 		8D1C6C7EE56D7E864EE38CD0 /* Sources */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
 			path = Sources;
 			sourceTree = "<group>";
 		};
 		B2D77693939DD5616306256F /* FileIndexHelper */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
 			path = FileIndexHelper;
-			sourceTree = "<group>";
-		};
-		D8DC475B77006B8DF956D08C /* TinycastTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-				Fixtures,
-			);
-			path = TinycastTests;
 			sourceTree = "<group>";
 		};
 		B8755381794EEEF097A83D55 /* TinycastEndToEndTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				335B93B35A744C7399316D73 /* Exceptions for "TinycastEndToEndTests" folder in "TinycastEndToEndTests" target */,
-			);
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
 			path = TinycastEndToEndTests;
+			sourceTree = "<group>";
+		};
+		D8DC475B77006B8DF956D08C /* TinycastTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFolders = (
+				Fixtures,
+			);
+			path = TinycastTests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -250,9 +206,9 @@
 			isa = PBXGroup;
 			children = (
 				CEE5FA2E56073002C2DA6D6A /* ClipboardTextHelper */,
-				42BF5FF516A29ABBECBF576D /* DictationHelper.app */,
+				42BF5FF516A29ABBECBF576D /* Tinycast Dev Dictation.app */,
 				49189B798CFFB81477BF04CB /* FileIndexHelper */,
-				5392500F86E23C099D33561D /* Tinycast.app */,
+				5392500F86E23C099D33561D /* diaphane Dev.app */,
 				580CE2499048F25F113212EA /* TinycastTests.xctest */,
 				E969504624DEF792767A201C /* TinycastEndToEndTests.xctest */,
 			);
@@ -342,6 +298,28 @@
 			productReference = CEE5FA2E56073002C2DA6D6A /* ClipboardTextHelper */;
 			productType = "com.apple.product-type.tool";
 		};
+		305D13FF966B2AD3AF293B50 /* TinycastEndToEndTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E643A7E6EA23FF1F67BC98FF /* Build configuration list for PBXNativeTarget "TinycastEndToEndTests" */;
+			buildPhases = (
+				481CBE820C329DA96F69E802 /* Sources */,
+				2CD03A396158495554BD2629 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6575F6272BB218E79F0C4FD4 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B8755381794EEEF097A83D55 /* TinycastEndToEndTests */,
+			);
+			name = TinycastEndToEndTests;
+			packageProductDependencies = (
+			);
+			productName = TinycastEndToEndTests;
+			productReference = E969504624DEF792767A201C /* TinycastEndToEndTests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		39C44220D93869F0130226A2 /* FileIndexHelper */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 502FCF26DFC383FEE349B526 /* Build configuration list for PBXNativeTarget "FileIndexHelper" */;
@@ -384,7 +362,7 @@
 				EAC9FD272DB17C4850B1F891 /* ProcessIO */,
 			);
 			productName = DictationHelper;
-			productReference = 42BF5FF516A29ABBECBF576D /* DictationHelper.app */;
+			productReference = 42BF5FF516A29ABBECBF576D /* Tinycast Dev Dictation.app */;
 			productType = "com.apple.product-type.application";
 		};
 		51DBA6947AFD8275A0DF8DA0 /* Tinycast */ = {
@@ -415,7 +393,7 @@
 				178CFDEB3EBDCC23A9A89D7F /* ProcessIO */,
 			);
 			productName = Tinycast;
-			productReference = 5392500F86E23C099D33561D /* Tinycast.app */;
+			productReference = 5392500F86E23C099D33561D /* diaphane Dev.app */;
 			productType = "com.apple.product-type.application";
 		};
 		8E74A379509CDD4697C5C993 /* TinycastTests */ = {
@@ -440,28 +418,6 @@
 			productReference = 580CE2499048F25F113212EA /* TinycastTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		305D13FF966B2AD3AF293B50 /* TinycastEndToEndTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = E643A7E6EA23FF1F67BC98FF /* Build configuration list for PBXNativeTarget "TinycastEndToEndTests" */;
-			buildPhases = (
-				481CBE820C329DA96F69E802 /* Sources */,
-				2CD03A396158495554BD2629 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				6575F6272BB218E79F0C4FD4 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				B8755381794EEEF097A83D55 /* TinycastEndToEndTests */,
-			);
-			name = TinycastEndToEndTests;
-			packageProductDependencies = (
-			);
-			productName = TinycastEndToEndTests;
-			productReference = E969504624DEF792767A201C /* TinycastEndToEndTests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -471,30 +427,30 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
-					0832DCD58DEA01602328CCE7 /* ClipboardTextHelper */ = {
+					0832DCD58DEA01602328CCE7 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Manual;
 					};
-					39C44220D93869F0130226A2 /* FileIndexHelper */ = {
-						DevelopmentTeam = "";
-						ProvisioningStyle = Manual;
-					};
-					3B118E1B50944BA60113B8CF /* DictationHelper */ = {
-						DevelopmentTeam = "";
-						ProvisioningStyle = Manual;
-					};
-					51DBA6947AFD8275A0DF8DA0 /* Tinycast */ = {
-						DevelopmentTeam = "";
-						ProvisioningStyle = Manual;
-					};
-					8E74A379509CDD4697C5C993 /* TinycastTests */ = {
-						DevelopmentTeam = "";
-						ProvisioningStyle = Manual;
-					};
-					305D13FF966B2AD3AF293B50 /* TinycastEndToEndTests */ = {
+					305D13FF966B2AD3AF293B50 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Manual;
 						TestTargetID = 51DBA6947AFD8275A0DF8DA0;
+					};
+					39C44220D93869F0130226A2 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					3B118E1B50944BA60113B8CF = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					51DBA6947AFD8275A0DF8DA0 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					8E74A379509CDD4697C5C993 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
 					};
 				};
 			};
@@ -544,14 +500,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		7DA6A1CFD85E15326E686719 /* Resources */ = {
+		2CD03A396158495554BD2629 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		2CD03A396158495554BD2629 /* Resources */ = {
+		7DA6A1CFD85E15326E686719 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -562,6 +518,13 @@
 
 /* Begin PBXSourcesBuildPhase section */
 		385BC383D52E5167B280638A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		481CBE820C329DA96F69E802 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -596,13 +559,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		481CBE820C329DA96F69E802 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -610,6 +566,11 @@
 			isa = PBXTargetDependency;
 			target = 0832DCD58DEA01602328CCE7 /* ClipboardTextHelper */;
 			targetProxy = D8D2878E41110CAB71C371B6 /* PBXContainerItemProxy */;
+		};
+		6575F6272BB218E79F0C4FD4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 51DBA6947AFD8275A0DF8DA0 /* Tinycast */;
+			targetProxy = 4D127D881C90852F9D78CEF5 /* PBXContainerItemProxy */;
 		};
 		90A950AEA8C96CE6747EB74E /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -625,11 +586,6 @@
 			isa = PBXTargetDependency;
 			target = 51DBA6947AFD8275A0DF8DA0 /* Tinycast */;
 			targetProxy = 73ED1A73BED17D0D0FA8ABEB /* PBXContainerItemProxy */;
-		};
-		6575F6272BB218E79F0C4FD4 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 51DBA6947AFD8275A0DF8DA0 /* Tinycast */;
-			targetProxy = 4D127D881C90852F9D78CEF5 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -678,6 +634,23 @@
 			};
 			name = Debug;
 		};
+		3079DF305D0BD7603A276165 /* EndToEnd */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 816B7042740F0446E4EF3FD7 /* Tinycast.xcconfig */;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				EXECUTABLE_NAME = ClipboardTextHelper;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TINYCAST_BUNDLE_IDENTIFIER).ClipboardTextHelper";
+				PRODUCT_MODULE_NAME = ClipboardTextHelper;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = EndToEnd;
+		};
 		339B88C139A72BDB7179C477 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -698,6 +671,62 @@
 				WRAPPER_NAME = "$(DICTATION_EXECUTABLE_NAME).app";
 			};
 			name = Release;
+		};
+		3CC64D3089F07FB397AC8439 /* EndToEnd */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_IDENTITY = diaphane;
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				DICTATION_EXECUTABLE_NAME = "Tinycast Dev E2E Dictation";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TINYCAST_BUNDLE_IDENTIFIER = com.abueammar.tinycast.dev.e2e;
+				TINYCAST_URL_SCHEME = "tinycast-dev-e2e";
+			};
+			name = EndToEnd;
+		};
+		3FA9E4D1AE641C3FAB4F2EF3 /* EndToEnd */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 816B7042740F0446E4EF3FD7 /* Tinycast.xcconfig */;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				EXECUTABLE_NAME = FileIndexHelper;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TINYCAST_BUNDLE_IDENTIFIER).FileIndexHelper";
+				PRODUCT_MODULE_NAME = FileIndexHelper;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = EndToEnd;
 		};
 		50A07E6A96CF005EEB6CB82E /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -781,7 +810,7 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "diaphane";
+				CODE_SIGN_IDENTITY = diaphane;
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
@@ -824,6 +853,72 @@
 			};
 			name = Debug;
 		};
+		5F30070A35489E422A737BDE /* EndToEnd */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 816B7042740F0446E4EF3FD7 /* Tinycast.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = tinycast;
+				CODE_SIGN_ENTITLEMENTS = Tinycast/Tinycast.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(BUILT_PRODUCTS_DIR)\"",
+				);
+				INFOPLIST_FILE = Tinycast/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TINYCAST_BUNDLE_IDENTIFIER)";
+				PRODUCT_MODULE_NAME = Tinycast;
+				PRODUCT_NAME = "diaphane Dev E2E";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = EndToEnd;
+		};
+		60604608BEA0AB11687B307B /* EndToEnd */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 816B7042740F0446E4EF3FD7 /* Tinycast.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Tests/TinycastEndToEndTests/TinycastEndToEndTests.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TINYCAST_BUNDLE_IDENTIFIER).uitests";
+				SDKROOT = macosx;
+				TEST_TARGET_NAME = Tinycast;
+			};
+			name = EndToEnd;
+		};
+		6D97AB2A67F9A4362481F07C /* EndToEnd */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 816B7042740F0446E4EF3FD7 /* Tinycast.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				EXECUTABLE_NAME = "$(DICTATION_EXECUTABLE_NAME)";
+				INFOPLIST_FILE = Helpers/DictationHelper/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TINYCAST_BUNDLE_IDENTIFIER).dictation";
+				PRODUCT_MODULE_NAME = DictationHelper;
+				PRODUCT_NAME = "$(DICTATION_EXECUTABLE_NAME)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				WRAPPER_NAME = "$(DICTATION_EXECUTABLE_NAME).app";
+			};
+			name = EndToEnd;
+		};
 		828D07C0809E0B5A914BF94E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -837,6 +932,25 @@
 				PRODUCT_MODULE_NAME = ClipboardTextHelper;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		8B8A6D3730E3FEE400585EB8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = NO;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				PRODUCT_NAME = TinycastEndToEndTests;
+			};
+			name = Debug;
+		};
+		8B8A6D3830E3FEE400585EB8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				PRODUCT_NAME = TinycastEndToEndTests;
 			};
 			name = Release;
 		};
@@ -874,6 +988,24 @@
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/diaphane Dev.app/Contents/MacOS/diaphane Dev";
 			};
 			name = Release;
+		};
+		B75E7F9864CE493D466DC02F /* EndToEnd */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 816B7042740F0446E4EF3FD7 /* Tinycast.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(TINYCAST_BUNDLE_IDENTIFIER).tests";
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/diaphane Dev E2E.app/Contents/MacOS/diaphane Dev E2E";
+			};
+			name = EndToEnd;
 		};
 		C03F43106AB6B1D337C10F56 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -926,7 +1058,7 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "diaphane";
+				CODE_SIGN_IDENTITY = diaphane;
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
@@ -983,163 +1115,6 @@
 				SKIP_INSTALL = YES;
 			};
 			name = Debug;
-		};
-		3CC64D3089F07FB397AC8439 /* EndToEnd */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				ARCHS = arm64;
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CODE_SIGN_IDENTITY = "diaphane";
-				CODE_SIGN_STYLE = Manual;
-				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "";
-				DICTATION_EXECUTABLE_NAME = "Tinycast Dev E2E Dictation";
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_TESTABILITY = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"$(inherited)",
-					"DEBUG=1",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.1.0;
-				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_STRICT_CONCURRENCY = complete;
-				SWIFT_VERSION = 6.0;
-				TINYCAST_BUNDLE_IDENTIFIER = com.abueammar.tinycast.dev.e2e;
-				TINYCAST_URL_SCHEME = "tinycast-dev-e2e";
-			};
-			name = EndToEnd;
-		};
-		5F30070A35489E422A737BDE /* EndToEnd */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 816B7042740F0446E4EF3FD7 /* Tinycast.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = tinycast;
-				CODE_SIGN_ENTITLEMENTS = Tinycast/Tinycast.entitlements;
-				COMBINE_HIDPI_IMAGES = YES;
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					"\"$(BUILT_PRODUCTS_DIR)\"",
-				);
-				INFOPLIST_FILE = Tinycast/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "$(TINYCAST_BUNDLE_IDENTIFIER)";
-				PRODUCT_MODULE_NAME = Tinycast;
-				PRODUCT_NAME = "diaphane Dev E2E";
-				PROVISIONING_PROFILE_SPECIFIER = "";
-				SDKROOT = macosx;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-			};
-			name = EndToEnd;
-		};
-		6D97AB2A67F9A4362481F07C /* EndToEnd */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 816B7042740F0446E4EF3FD7 /* Tinycast.xcconfig */;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				COMBINE_HIDPI_IMAGES = YES;
-				EXECUTABLE_NAME = "$(DICTATION_EXECUTABLE_NAME)";
-				INFOPLIST_FILE = Helpers/DictationHelper/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(TINYCAST_BUNDLE_IDENTIFIER).dictation";
-				PRODUCT_MODULE_NAME = DictationHelper;
-				PRODUCT_NAME = "$(DICTATION_EXECUTABLE_NAME)";
-				SDKROOT = macosx;
-				SKIP_INSTALL = YES;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				WRAPPER_NAME = "$(DICTATION_EXECUTABLE_NAME).app";
-			};
-			name = EndToEnd;
-		};
-		3FA9E4D1AE641C3FAB4F2EF3 /* EndToEnd */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 816B7042740F0446E4EF3FD7 /* Tinycast.xcconfig */;
-			buildSettings = {
-				COMBINE_HIDPI_IMAGES = YES;
-				EXECUTABLE_NAME = FileIndexHelper;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(TINYCAST_BUNDLE_IDENTIFIER).FileIndexHelper";
-				PRODUCT_MODULE_NAME = FileIndexHelper;
-				SDKROOT = macosx;
-				SKIP_INSTALL = YES;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
-			};
-			name = EndToEnd;
-		};
-		3079DF305D0BD7603A276165 /* EndToEnd */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 816B7042740F0446E4EF3FD7 /* Tinycast.xcconfig */;
-			buildSettings = {
-				COMBINE_HIDPI_IMAGES = YES;
-				EXECUTABLE_NAME = ClipboardTextHelper;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(TINYCAST_BUNDLE_IDENTIFIER).ClipboardTextHelper";
-				PRODUCT_MODULE_NAME = ClipboardTextHelper;
-				SDKROOT = macosx;
-				SKIP_INSTALL = YES;
-			};
-			name = EndToEnd;
-		};
-		B75E7F9864CE493D466DC02F /* EndToEnd */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 816B7042740F0446E4EF3FD7 /* Tinycast.xcconfig */;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				COMBINE_HIDPI_IMAGES = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@loader_path/../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(TINYCAST_BUNDLE_IDENTIFIER).tests";
-				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/diaphane Dev E2E.app/Contents/MacOS/diaphane Dev E2E";
-			};
-			name = EndToEnd;
-		};
-		60604608BEA0AB11687B307B /* EndToEnd */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 816B7042740F0446E4EF3FD7 /* Tinycast.xcconfig */;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Tests/TinycastEndToEndTests/TinycastEndToEndTests.entitlements;
-				COMBINE_HIDPI_IMAGES = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@loader_path/../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(TINYCAST_BUNDLE_IDENTIFIER).uitests";
-				SDKROOT = macosx;
-				TEST_TARGET_NAME = Tinycast;
-			};
-			name = EndToEnd;
 		};
 /* End XCBuildConfiguration section */
 
@@ -1208,6 +1183,8 @@
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				60604608BEA0AB11687B307B /* EndToEnd */,
+				8B8A6D3730E3FEE400585EB8 /* Debug */,
+				8B8A6D3830E3FEE400585EB8 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = EndToEnd;
@@ -1221,7 +1198,7 @@
 		};
 		480294C96F7DACFE96B0DCBF /* XCLocalSwiftPackageReference "." */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = ".";
+			relativePath = .;
 		};
 		A1A5FABB99C63F794B300D5E /* XCLocalSwiftPackageReference "Packages/SyntaxHighlighting" */ = {
 			isa = XCLocalSwiftPackageReference;

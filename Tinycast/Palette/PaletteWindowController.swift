@@ -52,6 +52,21 @@ final class PaletteWindowController: NSObject, NSWindowDelegate {
     }
 
     private var isFadingOut = false
+    private var pendingPopToRoot = false
+    private lazy var launchpadOverlay = LaunchpadOverlayController(core: core)
+    private var wasLaunchpad = false
+
+    func beginLaunchpadPinch(opening: Bool) {
+        launchpadOverlay.beginInteractive(opening: opening)
+    }
+
+    func updateLaunchpadPinch(progress: Double) {
+        launchpadOverlay.updateInteractive(progress: progress)
+    }
+
+    func endLaunchpadPinch(shouldOpen: Bool) {
+        launchpadOverlay.endInteractive(shouldOpen: shouldOpen)
+    }
 
     var isVisible: Bool { (panel?.isVisible ?? false) && !isFadingOut }
 
@@ -75,10 +90,12 @@ final class PaletteWindowController: NSObject, NSWindowDelegate {
             }
             let panel = ensurePanel()
             isFadingOut = false
+            pendingPopToRoot = false
             panel.cancelFade()
+            panel.alphaValue = 1
             panel.ignoresMouseEvents = false
-            // Undo a sink a modal left behind, unless one is still up.
-            if NSApp.modalWindow == nil { panel.level = .palette }
+            // Undo a sink a modal left behind, unless one is still up (Launchpad manages its own higher level).
+            if NSApp.modalWindow == nil, core.palette.mode != .launchpad { panel.level = .palette }
             // Open disarmed: a pointer already over a row must not highlight it.
             core.palette.disarmHoverHighlight(pointerAt: NSEvent.mouseLocation)
             // Re-resolve the anchor only when opening from hidden; keep top edge locked across mode switches.
@@ -168,17 +185,44 @@ final class PaletteWindowController: NSObject, NSWindowDelegate {
 
     func hide(restoreFocus: Bool) {
         stopHeightSpring()
+        launchpadOverlay.hide()
+        let hadLaunchpad = wasLaunchpad || core.palette.mode == .launchpad
+        wasLaunchpad = false
+        anchor = nil
         previousTarget = nil
-        if Motion.isEnabled, let panel, panel.isVisible {
+        if Motion.isEnabled, let panel, panel.isVisible, panel.alphaValue > 0.001 {
             isFadingOut = true
             panel.ignoresMouseEvents = true
             panel.fadeOut(duration: Theme.Duration.exit) { [weak self] in
-                self?.isFadingOut = false
+                guard let self, self.isFadingOut else { return }
+                self.isFadingOut = false
+                if NSApp.modalWindow == nil { panel.level = .palette }
+                panel.collectionBehavior.remove(.stationary)
+                panel.collectionBehavior.remove(.ignoresCycle)
+                let shouldPop = self.pendingPopToRoot
+                self.pendingPopToRoot = false
+                if shouldPop {
+                    self.popToRoot()
+                } else if hadLaunchpad {
+                    self.core.palette.mode = .launcher
+                    self.core.palette.query = ""
+                }
             }
         } else {
+            if NSApp.modalWindow == nil { panel?.level = .palette }
+            panel?.collectionBehavior.remove(.stationary)
+            panel?.collectionBehavior.remove(.ignoresCycle)
             NotesPanel.refusesInheritedKey = previousOwnWindow?.isVisible != true
             panel?.orderOut(nil)
             NotesPanel.refusesInheritedKey = false
+            let shouldPop = pendingPopToRoot
+            pendingPopToRoot = false
+            if shouldPop {
+                popToRoot()
+            } else if hadLaunchpad {
+                core.palette.mode = .launcher
+                core.palette.query = ""
+            }
         }
         commandEscapeTap.disable()
         core.inputSourceSwitcher.endSession()
@@ -215,7 +259,11 @@ final class PaletteWindowController: NSObject, NSWindowDelegate {
         popToRootTimer?.invalidate()
         let timeout = core.settings.popToRootTimeout
         guard timeout != .immediately else {
-            popToRoot()
+            if isFadingOut {
+                pendingPopToRoot = true
+            } else {
+                popToRoot()
+            }
             return
         }
         popToRootTimer = Timer.scheduledTimer(
@@ -241,6 +289,10 @@ final class PaletteWindowController: NSObject, NSWindowDelegate {
     func popToRootNow() {
         popToRootTimer?.invalidate()
         popToRootTimer = nil
+        if isFadingOut {
+            pendingPopToRoot = true
+            return
+        }
         popToRoot()
     }
 
@@ -273,12 +325,17 @@ final class PaletteWindowController: NSObject, NSWindowDelegate {
             panel?.level = .normal
             return
         }
+        if launchpadOverlay.ownsFocus {
+            return
+        }
         core.paletteCoordinator.hidePalette(restoreFocus: false)
     }
 
     func windowDidBecomeKey(_ notification: Notification) {
         commandEscapeTap.enable()
-        panel?.level = .palette
+        if core.palette.mode != .launchpad {
+            panel?.level = .palette
+        }
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
             // A re-summon leaves first responder where it was, so neither of these gets an event.
@@ -567,14 +624,51 @@ final class PaletteWindowController: NSObject, NSWindowDelegate {
 
     /// Size to height and place against the session anchor, so the list grows downward.
     private func positionPanel(_ panel: NSPanel) {
-        guard let anchor = resolveAnchor() else { return }
         let presentation = core.paletteCoordinator.presentation
-        let size = CGSize(width: metrics.size.panelWidth, height: presentation.height(in: metrics))
         renderingOutset = presentation.renderingOutset
-        let targetFrame = PalettePlacement.frame(at: anchor, size: size, outset: renderingOutset)
+        let targetFrame: CGRect
 
-        // Snap when hidden, or when height barely changed (drag, mode swap at same height).
-        guard panel.isVisible, abs(targetFrame.height - panel.frame.height) > 2 else {
+        if core.palette.mode == .launchpad, let screen = targetScreen() {
+            wasLaunchpad = true
+            panel.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.mainMenuWindow)) + 2)
+            panel.collectionBehavior.insert(.stationary)
+            panel.collectionBehavior.insert(.ignoresCycle)
+            let barWidth = min(CGFloat(360), screen.visibleFrame.width - 80)
+            let barHeight = metrics.size.compactHeight
+            let topY = screen.frame.maxY - max(screen.frame.height * 0.06, 44)
+            let topAnchor = CGPoint(x: screen.frame.midX - barWidth / 2, y: topY)
+            targetFrame = PalettePlacement.frame(
+                at: topAnchor, size: CGSize(width: barWidth, height: barHeight), outset: renderingOutset)
+            let searchBarBottomInset = (screen.frame.maxY - topY) + barHeight
+            if !isFadingOut {
+                launchpadOverlay.show(on: screen, below: panel, searchBarBottomInset: searchBarBottomInset)
+            }
+        } else {
+            if wasLaunchpad {
+                wasLaunchpad = false
+                anchor = nil
+            }
+            if NSApp.modalWindow == nil, !isFadingOut { panel.level = .palette }
+            if !isFadingOut {
+                panel.ignoresMouseEvents = false
+                panel.collectionBehavior.remove(.stationary)
+                panel.collectionBehavior.remove(.ignoresCycle)
+            }
+            launchpadOverlay.hide()
+            if isVisible {
+                panel.alphaValue = 1
+            }
+            guard let anchor = resolveAnchor() else { return }
+            let size = CGSize(width: metrics.size.panelWidth, height: presentation.height(in: metrics))
+            targetFrame = PalettePlacement.frame(at: anchor, size: size, outset: renderingOutset)
+        }
+
+        // Snap when hidden (or fading out), or when frame barely changed.
+        guard isVisible,
+            abs(targetFrame.height - panel.frame.height) > 2
+                || abs(targetFrame.width - panel.frame.width) > 2
+                || abs(targetFrame.maxY - panel.frame.maxY) > 2
+        else {
             stopHeightSpring()
             panel.setFrame(targetFrame, display: true, animate: false)
             return
@@ -630,9 +724,23 @@ final class PaletteWindowController: NSObject, NSWindowDelegate {
             let hProgress = clamped
             let h = springStartFrame.height + (springTargetFrame.height - springStartFrame.height) * hProgress
             let w = springStartFrame.width + (springTargetFrame.width - springStartFrame.width) * clamped
-            let topY = springStartFrame.maxY + (springTargetFrame.maxY - springStartFrame.maxY) * clamped
-            let x = springTargetFrame.midX - w / 2
-            panel.setFrame(NSRect(x: x, y: topY - h, width: w, height: h), display: true, animate: false)
+
+            // Morph symmetrically from the middle when entering/leaving Launchpad or moving across screen
+            let isCenterMorph = wasLaunchpad || core.palette.mode == .launchpad || abs(springStartFrame.midY - springTargetFrame.midY) > 24
+
+            if isCenterMorph {
+                let midX = springStartFrame.midX + (springTargetFrame.midX - springStartFrame.midX) * clamped
+                let midY = springStartFrame.midY + (springTargetFrame.midY - springStartFrame.midY) * clamped
+                let x = midX - w / 2
+                let y = midY - h / 2
+                panel.setFrame(NSRect(x: x, y: y, width: w, height: h), display: true, animate: false)
+            } else {
+                // Normal launcher: top edge stays anchored while results expand downward
+                let currentMidX = springStartFrame.midX + (springTargetFrame.midX - springStartFrame.midX) * clamped
+                let x = currentMidX - w / 2
+                let topY = springStartFrame.maxY + (springTargetFrame.maxY - springStartFrame.maxY) * clamped
+                panel.setFrame(NSRect(x: x, y: topY - h, width: w, height: h), display: true, animate: false)
+            }
         }
         CATransaction.commit()
     }

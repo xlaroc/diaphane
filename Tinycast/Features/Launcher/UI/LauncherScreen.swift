@@ -347,11 +347,11 @@ struct LauncherScreen: PaletteScreen {
     }
 
     func perform(_ shortcut: PaletteShortcut, at selection: Int) -> Bool {
-        if case .favoriteSlot(let index) = shortcut { return launchFavorite(at: index) }
+        if case .favoriteSlot = shortcut { return false }
         if case .widgets = row(at: selection) {
             return shortcut == .delete || shortcut == .deleteAll || shortcut == .commandDelete
         }
-        if shortcut == .toggleFavorite { return toggleFavorite(at: selection) }
+        if shortcut == .toggleFavorite { return false }
         if let file = file(at: selection),
             FileSearchActionsMenu.perform(shortcut, result: file, core: core)
         {

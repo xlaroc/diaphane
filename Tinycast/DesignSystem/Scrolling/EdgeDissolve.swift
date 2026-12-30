@@ -53,15 +53,19 @@ struct EdgeDissolveMask: ViewModifier {
 
     private func stops(height: CGFloat) -> [Gradient.Stop] {
         guard canScroll, height > 0 else { return [.init(color: .black, location: 0)] }
-        // Midpoint alpha eases from 1 toward the floor as a full band of content scrolls past.
         let topAlpha = 1 - (1 - Self.topMinAlpha) * min(topDistance / topFade, 1)
         let bottomAlpha = 1 - (1 - Self.bottomMinAlpha) * min(bottomDistance / bottomFade, 1)
+        let h = max(height, 1)
+        let t1 = min(max((topFade / 2) / h, 0), 1)
+        let t2 = min(max(topFade / h, t1), 1)
+        let b2 = min(max(1.0 - (bottomFade / h), t2), 1)
+        let b1 = min(max(1.0 - (bottomFade / 2) / h, b2), 1)
         return [
             .init(color: .black.opacity(0), location: 0),
-            .init(color: .black.opacity(topAlpha), location: topFade / 2 / height),
-            .init(color: .black, location: topFade / height),
-            .init(color: .black, location: 1 - bottomFade / height),
-            .init(color: .black.opacity(bottomAlpha), location: 1 - bottomFade / 2 / height),
+            .init(color: .black.opacity(topAlpha), location: t1),
+            .init(color: .black, location: t2),
+            .init(color: .black, location: b2),
+            .init(color: .black.opacity(bottomAlpha), location: b1),
             .init(color: .black.opacity(0), location: 1)
         ]
     }

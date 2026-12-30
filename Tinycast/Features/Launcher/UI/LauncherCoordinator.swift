@@ -192,6 +192,8 @@ final class LauncherCoordinator {
             paletteCoordinator.togglePalette(mode: .calculatorHistory)
         case .clipboardHistory:
             paletteCoordinator.togglePalette(mode: .clipboard)
+        case .launchpad:
+            paletteCoordinator.togglePalette(mode: .launchpad)
         case .pasteSequentially:
             core.clipboardCoordinator.pasteNextInSequence()
         case .searchEmoji:

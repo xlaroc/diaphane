@@ -30,6 +30,24 @@ final class AppCore {
         DictationModelStore(idleRelease: settings.dictationIdleRelease)
     @ObservationIgnored private(set) lazy var hyperKey = HyperKeyManager(
         settings: settings, hotKeys: hotKeys)
+    @ObservationIgnored private lazy var launchpadPinchGesture = LaunchpadPinchGestureMonitor(
+        settings: settings
+    ) { [weak self] event in
+        guard let self else { return }
+        switch event {
+        case .began(let opening):
+            self.windowController.beginLaunchpadPinch(opening: opening)
+        case .changed(let progress):
+            self.windowController.updateLaunchpadPinch(progress: progress)
+        case .ended(let shouldOpen):
+            self.windowController.endLaunchpadPinch(shouldOpen: shouldOpen)
+        }
+    }
+    @ObservationIgnored private lazy var launchpadHotCorner = LaunchpadHotCornerMonitor(
+        settings: settings
+    ) { [weak self] in
+        self?.paletteCoordinator.togglePalette(mode: .launchpad)
+    }
     let windowMover = WindowMover()
     let spaceSwitcher = SpaceSwitcher()
     let inputSourceSwitcher = InputSourceSwitcher()
@@ -553,6 +571,8 @@ final class AppCore {
             // After `hotKeys.start`: Secure Input equivalents are built from the loaded bindings.
             hyperKey.onProblem = { [weak self] in self?.showMessage($0, tone: .danger) }
             hyperKey.start()
+            launchpadHotCorner.apply()
+            launchpadPinchGesture.apply()
 
             snippetsStore.onSnapshot = { [weak self] snapshot in
                 guard let self else { return }
@@ -794,6 +814,8 @@ final class AppCore {
         emojiIndex.stop()
         // Caps Lock first: its remap is the one teardown that outlives the process.
         hyperKey.prepareForTermination()
+        launchpadHotCorner.stop()
+        launchpadPinchGesture.stop()
         extensionPower.stop()
         windowLayoutCoordinator.prepareForTermination()
         roomCoordinator.prepareForTermination()
@@ -984,6 +1006,24 @@ final class AppCore {
         track({ _ = $0.snippetsEnabled }, reproject: { $0.snippetCoordinator.applySnippetsEnabled() })
         // Not a feature switch, but the same re-projection: a combo has the chord's ⇧ bit baked in.
         track({ _ = $0.hyperKeyIncludesShift }, reproject: { $0.applyHyperChord() })
+        track(
+            {
+                _ = $0.launchpadHotCorner
+                _ = $0.launchpadHotCornerRequiresOption
+            }, reproject: { $0.launchpadHotCorner.apply() })
+        track(
+            { _ = $0.launchpadTrackpadPinchEnabled },
+            reproject: { $0.launchpadPinchGesture.apply() })
+        track(
+            palette,
+            {
+                _ = $0.isVisible
+                _ = $0.mode
+            },
+            reproject: {
+                $0.launchpadPinchGesture.setLaunchpadVisible(
+                    $0.palette.isVisible && $0.palette.mode == .launchpad)
+            })
         track(
             { _ = $0.snippetsShowInLauncher },
             reproject: { $0.snippetCoordinator.applySnippetsLauncherPresence() })

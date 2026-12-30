@@ -106,7 +106,7 @@ enum SettingsSearchCatalog {
     // Pane order, then section order within a pane, so this reads as a table of contents.
 
     static let entries: [SettingsSearchEntry] =
-        general + iCloudSync + applications + systemSettings + systemActions + commands + quicklinks
+        general + iCloudSync + launchpad + applications + systemSettings + systemActions + commands + quicklinks
         + appleShortcuts + fallbacks + widgets + clipboard + permissions + snippets + fileSearch
         + windowManagement
         + navigation + notes + calendar + emoji + ai + quickActions + dictation + extensions
@@ -192,6 +192,21 @@ enum SettingsSearchCatalog {
         .init(
             group: .generalDeepLinks, "Deeplinks",
             keywords: ["link", "url", "tinycast://", "allow", "karabiner", "shortcuts", "automation"])
+    ]
+
+    private static let launchpad: [SettingsSearchEntry] = [
+        .init(pane: .launchpad, keywords: ["grid", "icons", "apps", "overlay"]),
+        .init(.launchpadGrid, "Columns", keywords: ["icons", "amount", "width", "density"]),
+        .init(.launchpadGrid, "Rows", keywords: ["icons", "amount", "height", "density"]),
+        .init(
+            .launchpadNavigation, "Open with trackpad pinch",
+            keywords: ["gesture", "pinch", "thumb", "fingers", "trackpad"]),
+        .init(
+            .launchpadHotCorner, "Hot corner",
+            keywords: ["corner", "edge", "mouse", "cursor", "trigger"]),
+        .init(
+            .launchpadHotCorner, "Require Option (⌥)",
+            keywords: ["modifier", "alt", "option", "hot corner"])
     ]
 
     private static let applications: [SettingsSearchEntry] = [

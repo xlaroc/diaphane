@@ -1,5 +1,5 @@
 enum SettingsTab: CaseIterable, Identifiable {
-    case general, iCloudSync, applications, systemSettings, systemActions, commands, quicklinks,
+    case general, iCloudSync, launchpad, applications, systemSettings, systemActions, commands, quicklinks,
         appleShortcuts,
         fallbacks, widgets, clipboard, snippets, fileSearch, windowManagement, navigation, notes, calendar,
         emoji,
@@ -16,6 +16,7 @@ enum SettingsTab: CaseIterable, Identifiable {
     var slug: String {
         switch self {
         case .general: "general"
+        case .launchpad: "launchpad"
         case .iCloudSync: "icloud-sync"
         case .applications: "applications"
         case .systemSettings: "system-settings"
@@ -46,6 +47,7 @@ enum SettingsTab: CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .general: return String(localized: "General")
+        case .launchpad: return String(localized: "Launchpad")
         case .iCloudSync: return String(localized: "iCloud Sync")
         case .applications: return String(localized: "Applications")
         case .systemSettings: return String(localized: "System Settings")
@@ -76,6 +78,7 @@ enum SettingsTab: CaseIterable, Identifiable {
     var systemImage: String {
         switch self {
         case .general: return "switch.2"
+        case .launchpad: return "square.grid.3x3.fill"
         case .iCloudSync: return "icloud.fill"
         case .applications: return "square.grid.2x2.fill"
         case .systemSettings: return "gearshape.fill"
@@ -107,7 +110,7 @@ enum SettingsTab: CaseIterable, Identifiable {
         switch self {
         case .general, .systemSettings, .fallbacks, .about: return .gray
         case .commands, .navigation: return .graphite
-        case .permissions, .quicklinks, .fileSearch: return .blue
+        case .permissions, .quicklinks, .fileSearch, .launchpad: return .blue
         case .applications, .iCloudSync, .backup: return .cyan
         case .windowManagement: return .mint
         case .extensions: return .green
@@ -124,13 +127,14 @@ enum SettingsTab: CaseIterable, Identifiable {
 
 /// Declaration order is display order; not `.Section`, which would shadow SwiftUI's `Section`.
 enum SettingsSection: CaseIterable, Identifiable {
-    case general, launcher, features, advanced
+    case general, launchpad, launcher, features, advanced
     /// See `SettingsTab.id`: distinct types keep the two namespaces from colliding.
     var id: Self { self }
 
     var title: String {
         switch self {
         case .general: return String(localized: "General")
+        case .launchpad: return String(localized: "Launchpad")
         case .launcher: return String(localized: "Launcher")
         case .features: return String(localized: "Features")
         case .advanced: return String(localized: "Advanced")
@@ -140,6 +144,7 @@ enum SettingsSection: CaseIterable, Identifiable {
     var systemImage: String {
         switch self {
         case .general: return "gearshape"
+        case .launchpad: return "square.grid.3x3"
         case .launcher: return "square.grid.2x2"
         case .features: return "slider.horizontal.3"
         case .advanced: return "gearshape.2"
@@ -153,6 +158,7 @@ enum SettingsSection: CaseIterable, Identifiable {
     var tabs: [SettingsTab] {
         switch self {
         case .general: return [.general, .iCloudSync, .permissions]
+        case .launchpad: return [.launchpad]
         case .launcher:
             return [
                 .applications, .systemSettings, .systemActions, .commands, .quicklinks,

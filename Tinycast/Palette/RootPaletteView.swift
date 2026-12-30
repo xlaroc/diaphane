@@ -34,6 +34,7 @@ struct RootPaletteView: View {
     @State private var summonScale: CGFloat = 1
     @State private var summonOpacity: Double = 1
     @State private var actionSubmenus: [String] = []
+    @State private var nativeMenuTargets: [NativeMenuActionTarget] = []
     /// Sampled once by `openActions`, so the running-only rows can't appear while the menu is up.
     @State private var selectionIsRunning = false
     @State private var widgetActions: PopoverMenuContent?
@@ -127,6 +128,8 @@ struct RootPaletteView: View {
             return MeetingDetailsScreen(store: calendarStore, core: core)
         case .flightDetails:
             return FlightDetailsScreen(widgets: core.widgets)
+        case .launchpad:
+            return LaunchpadScreen(appIndex: appIndex, core: core, vm: vm)
         case .clipboard:
             return ClipboardScreen(
                 store: store, core: core, vm: vm, openActions: openActions,
@@ -560,6 +563,9 @@ struct RootPaletteView: View {
                 focusPendingArgument()
                 triggerSummonBounce()
             }
+            .onChange(of: vm.mode) { _, _ in
+                core.paletteCoordinator.syncPaletteSize()
+            }
             .onChange(of: vm.isVisible) { _, visible in
                 if visible {
                     triggerSummonBounce()
@@ -729,6 +735,7 @@ struct RootPaletteView: View {
                 return .handled
             }
             .onKeyPress(phases: .down) { press in
+                guard vm.mode != .launchpad else { return .ignored }
                 guard press.modifiers.contains(.command),
                     ASCIIKeyboardLayout.matches(press.key, character: "k")
                 else { return .ignored }
@@ -845,7 +852,7 @@ struct RootPaletteView: View {
             if vm.mode != .launcher && vm.mode != .clipboard && vm.mode != .emoji
                 && vm.mode != .fileSearch && vm.mode != .commandOutput
                 && vm.mode != .dictionary && vm.mode != .uninstall && vm.mode != .ai
-                && vm.mode != .snippets && vm.mode != .snippetEditor {
+                && vm.mode != .snippets && vm.mode != .snippetEditor && vm.mode != .launchpad {
                 HeaderBackButton(help: backHelp, action: goBack)
                 headerGutter(width: metrics.spacing.xl)
             }
@@ -1104,12 +1111,98 @@ struct RootPaletteView: View {
 
     /// The one path opening the Actions menu, sampling the state its rows depend on.
     private func openActions() {
+        let sel = selection(in: screen)
+        if screen.hasActions(at: sel), let content = screen.actions(at: sel) {
+            let menu = buildNativeMenu(from: content) { item in
+                item.action()
+            }
+            if let win = hostWindow {
+                let mouse = NSEvent.mouseLocation
+                menu.popUp(positioning: nil, at: mouse, in: nil)
+            }
+            return
+        }
         let launcher = screen as? LauncherScreen
         if let launcher, launcher.hasWidgets, vm.selection == 0 {
             widgetActions = launcher.actions(at: 0)
         }
         selectionIsRunning = launcher.map { $0.isRunning(at: selection(in: $0)) } ?? false
         open(.actions, highlighting: 0)
+    }
+
+    private func buildNativeMenu(
+        from content: PopoverMenuContent,
+        onPerform: @escaping (PopoverMenuItem) -> Void
+    ) -> NSMenu {
+        let menu = NSMenu(title: content.header ?? "")
+        menu.autoenablesItems = false
+        for item in content.items {
+            if item.startsSection && !menu.items.isEmpty {
+                menu.addItem(.separator())
+            }
+            if let section = item.sectionTitle, !section.isEmpty {
+                menu.addItem(.sectionHeader(title: section))
+            }
+            let nsItem = NSMenuItem(
+                title: item.title,
+                action: item.submenu == nil ? #selector(NativeMenuActionTarget.invoke(_:)) : nil,
+                keyEquivalent: item.shortcut.map { shortcutKey($0) } ?? "")
+            if let chord = item.shortcut {
+                nsItem.keyEquivalentModifierMask = shortcutMask(chord)
+            }
+            nsItem.isEnabled = item.isSelectable
+            nsItem.image = menuImage(for: item.icon)
+            if item.isDestructive {
+                nsItem.attributedTitle = NSAttributedString(
+                    string: item.title,
+                    attributes: [.foregroundColor: NSColor.systemRed]
+                )
+            }
+            if item.isCurrent { nsItem.state = .on }
+            if let sub = item.submenu {
+                nsItem.submenu = buildNativeMenu(from: sub.content, onPerform: onPerform)
+            } else {
+                let target = NativeMenuActionTarget { onPerform(item) }
+                nativeMenuTargets.append(target)
+                nsItem.target = target
+            }
+            menu.addItem(nsItem)
+        }
+        return menu
+    }
+
+    private func shortcutKey(_ chord: String) -> String {
+        let cleaned = chord.replacingOccurrences(of: "⌘", with: "").replacingOccurrences(of: "⇧", with: "").replacingOccurrences(of: "⌥", with: "").replacingOccurrences(of: "⌃", with: "")
+        if cleaned == "↵" { return "\r" }
+        return cleaned.lowercased()
+    }
+
+    private func shortcutMask(_ chord: String) -> NSEvent.ModifierFlags {
+        var mask: NSEvent.ModifierFlags = []
+        if chord.contains("⌘") { mask.insert(.command) }
+        if chord.contains("⇧") { mask.insert(.shift) }
+        if chord.contains("⌥") { mask.insert(.option) }
+        if chord.contains("⌃") { mask.insert(.control) }
+        return mask
+    }
+
+    private func menuImage(for icon: PopoverMenuIcon) -> NSImage? {
+        switch icon {
+        case .symbol(let name):
+            let img = NSImage(systemSymbolName: name, accessibilityDescription: nil)
+            img?.size = NSSize(width: 15, height: 15)
+            return img
+        case .asset(let name):
+            let img = NSImage(named: name)
+            img?.size = NSSize(width: 15, height: 15)
+            return img
+        case .file(let path), .image(let path, _):
+            let img = IconCache.icon(forFile: path)
+            img.size = NSSize(width: 15, height: 15)
+            return img
+        case .thumbnail, .custom, .blank:
+            return nil
+        }
     }
 
     private func toggleActions() {
@@ -1879,4 +1972,12 @@ private struct HeaderBackButton: View {
         .animation(.easeOut(duration: Theme.Duration.hover), value: hovered)
         .help(help)
     }
+}
+
+
+@MainActor
+private final class NativeMenuActionTarget: NSObject {
+    private let handler: () -> Void
+    init(_ handler: @escaping () -> Void) { self.handler = handler }
+    @objc func invoke(_ sender: NSMenuItem) { handler() }
 }

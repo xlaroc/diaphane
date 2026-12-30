@@ -134,4 +134,12 @@ enum AppSettingsKey: String, CaseIterable {
     case iCloudSyncDisabledCategories = "iCloudSyncDisabledCategories"
     case iCloudSyncOptedInCategories = "iCloudSyncOptedInCategories"
     case allowedDeepLinks = "allowedDeepLinks"
+    case launchpadColumns = "launchpadColumns"
+    case launchpadRows = "launchpadRows"
+    case launchpadTrackpadPinchEnabled = "launchpadTrackpadPinchEnabled"
+    case launchpadHotCorner = "launchpadHotCorner"
+    case launchpadHotCornerRequiresOption = "launchpadHotCornerRequiresOption"
+    case launchpadScrollDirection = "launchpadScrollDirection"
+    case launchpadBackdropStyle = "launchpadBackdropStyle"
+    case launchpadSortOrder = "launchpadSortOrder"
 }

@@ -81,7 +81,17 @@ struct SettingsRootView: View {
 
     private var paneHeader: some View {
         HStack(spacing: Theme.Spacing.md) {
-            if navigation.section.tabs.count <= 3 {
+            if navigation.section.tabs.count == 1 {
+                HStack(spacing: Theme.Spacing.xs) {
+                    SettingsTabIcon(tab: navigation.tab, size: 18)
+                    Text(navigation.tab.title)
+                        .font(.headline)
+                }
+
+                Spacer()
+
+                searchButton
+            } else if navigation.section.tabs.count <= 3 {
                 Spacer()
                 Picker("", selection: Binding(
                     get: { navigation.tab },
@@ -120,7 +130,7 @@ struct SettingsRootView: View {
             }
         }
         .overlay(alignment: .trailing) {
-            if navigation.section.tabs.count <= 3 {
+            if (2...3).contains(navigation.section.tabs.count) {
                 searchButton
                     .padding(.trailing, Theme.Spacing.lg)
             }

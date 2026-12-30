@@ -329,6 +329,7 @@ final class DeepLinkCoordinator {
     private func open(_ id: CommandID, with text: String) -> Bool {
         switch id {
         case .clipboardHistory: paletteCoordinator.togglePalette(mode: .clipboard, seeding: text)
+        case .launchpad: paletteCoordinator.togglePalette(mode: .launchpad, seeding: text)
         case .searchEmoji: core.emojiCoordinator.show(seeding: text)
         case .calculatorHistory:
             paletteCoordinator.togglePalette(mode: .calculatorHistory, seeding: text)

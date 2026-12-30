@@ -156,7 +156,7 @@ enum FileSearchActionsMenu {
                 PopoverMenuItem(title: String(localized: "Share…"), systemImage: "square.and.arrow.up") {
                     coordinator.share(result)
                 }
-            ] + favorites.items + [
+            ] + [
                 PopoverMenuItem(
                     title: String(localized: "Copy File"), systemImage: "doc.on.clipboard",
                     startsSection: true,
@@ -185,7 +185,7 @@ enum FileSearchActionsMenu {
     static func perform(_ shortcut: PaletteShortcut, result: FileSearchResult, core: AppCore) -> Bool {
         let coordinator = core.fileSearchCoordinator
         switch shortcut {
-        case .toggleFavorite: core.favorites.toggle(result)
+        case .toggleFavorite: return false
         case .quickLook where QuickLookPolicy.supports(result.url, isDirectory: result.isDirectory):
             coordinator.toggleQuickLook(result)
         case .copyFile: coordinator.copyFile(result)

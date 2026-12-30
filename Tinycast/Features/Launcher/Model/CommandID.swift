@@ -51,6 +51,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
     case about = "command:about"
     case support = "command:support"
     case quit = "command:quit"
+    case launchpad = "command:launchpad"
 
     static let defaultCompactBarCommands: [CommandID] = [
         .clipboardHistory, .searchEmoji, .searchFiles, .searchQuicklinks
@@ -129,6 +130,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .about: return "About diaphane"
         case .support: return "Support diaphane"
         case .quit: return "Quit diaphane"
+        case .launchpad: return "Launchpad"
         }
     }
 
@@ -142,6 +144,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         case .summarize: return BuiltInQuickAction.summarize.symbol
         case .calculatorHistory: return "plus.forwardslash.minus"
         case .clipboardHistory: return "list.clipboard.fill"
+        case .launchpad: return "square.grid.3x3.fill"
         case .pasteSequentially: return "arrow.right.doc.on.clipboard"
         case .searchEmoji: return "face.smiling.inverse"
         case .searchFiles: return "doc.text.magnifyingglass"
@@ -207,6 +210,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
             return .mint
         case .exportSettings, .importSettings, .importFromRaycast: return .cyan
         case .support: return .pink
+        case .launchpad: return .blue
         }
     }
 
@@ -235,6 +239,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
         switch self {
         case .quickAI: ["ai"]
         case .aiChat: ["chat"]
+        case .launchpad: ["launchpad", "grid", "apps"]
         default: []
         }
     }
@@ -243,6 +248,7 @@ enum CommandID: String, CaseIterable, Codable, Sendable {
     var suggestionPriority: Int? {
         switch self {
         case .clipboardHistory: 80
+        case .launchpad: 75
         case .searchFiles: 70
         case .mySchedule: 60
         case .searchEmoji: 50
